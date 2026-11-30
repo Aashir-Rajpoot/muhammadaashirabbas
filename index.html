@@ -38,7 +38,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="canonical" href="https://muhammadaashirabbas.aashirrajpoot757.workers.dev/">
 
   <!-- Theme -->
-  <meta name="theme-color" content="#0a0806">
+  <meta name="theme-color" content="#0a0a0b">
 
   <!-- Daily Theme Script — applies today's local color/typography theme before first paint -->
   <script>
@@ -281,282 +281,296 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   </script>
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Sora:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
-
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="customizer.css">
-  <link rel="stylesheet" href="command-center.css">
-  <link rel="stylesheet" href="physics-world.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="theme-red.css">
 </head>
-<body>
-  <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZ8BBZP7"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<body class="is-loading">
+<noscript><style>#preloader{display:none!important}body.is-loading{overflow:auto}[data-reveal],.shard,.hero-portrait,.hero-copy>*,.nav,.x-cross line{opacity:1!important;transform:none!important;filter:none!important;translate:none!important}.bar i{transform:scaleX(1)!important}.work{height:auto}.work-stage{position:relative;height:auto;overflow:visible}</style></noscript>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZ8BBZP7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-
-<div id="grain" aria-hidden="true"></div>
-
-<!-- ============ DELETE AASHIR (cinematic easter egg) ============ -->
-<a href="/DeleteAashir.html" id="delete-aashir-btn" aria-label="Delete Aashir — cybersecurity easter egg simulation">⚠ DELETE AASHIR</a>
-<style>
-  #delete-aashir-btn{
-    position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:9998;
-    font-family:var(--font-mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
-    padding:8px 16px; border-radius:999px; text-decoration:none; white-space:nowrap;
-    color:#ff9a9a; border:1px solid rgba(255,59,59,.45); background:rgba(20,6,6,.55);
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    box-shadow:0 0 14px rgba(255,59,59,.25);
-    transition:box-shadow .25s var(--ease-soft), border-color .25s var(--ease-soft), color .25s var(--ease-soft), transform .25s var(--ease-soft);
-  }
-  #delete-aashir-btn:hover, #delete-aashir-btn:focus-visible{
-    color:#fff; border-color:rgba(255,59,59,.8); box-shadow:0 0 22px rgba(255,59,59,.5);
-    transform:translateX(-50%) translateY(-1px);
-  }
-  #delete-aashir-btn:focus-visible{ outline:2px solid #ff3b3b; outline-offset:3px; }
-  @media(max-width:520px){ #delete-aashir-btn{ font-size:.56rem; padding:7px 13px; top:10px; } }
-  @media (prefers-reduced-motion:reduce){ #delete-aashir-btn{ transition-duration:.001ms !important; } }
-</style>
-
-<!-- ============ BOOT SEQUENCE ============ -->
-<div id="boot" role="status" aria-live="polite">
-  <canvas id="boot-canvas" aria-hidden="true"></canvas>
-  <div class="boot-stage">
-    <span class="welcome-mark" id="welcome-mark" aria-hidden="true">WELCOME</span>
-    <span class="boot-mark">AASHIR <em>X</em></span>
-    <span class="boot-line" id="boot-line">INITIALIZING ENVIRONMENT</span>
-  </div>
-</div>
-
-<!-- ============ LIVING BACKGROUND ============ -->
-<canvas id="reality-canvas" aria-hidden="true"></canvas>
-<div id="theme-fx" aria-hidden="true"></div>
-<div id="reality-vignette" aria-hidden="true"></div>
-<div id="lightning-flash" aria-hidden="true"></div>
-<div id="theme-transition" aria-hidden="true"></div>
-
-<!-- ============ CUSTOM CURSOR ============ -->
-<div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ SECRET NAVIGATION ============ -->
-<div id="secret-nav">
-  <button id="nav-orb" aria-expanded="false" aria-label="Open navigation">
-    <span class="orb-dot"></span>
-  </button>
-  <nav id="radial-menu" aria-label="Primary">
-    <button id="command-center-open" data-nav type="button">Command Center</button>
-    <a href="#top" data-nav>Home</a>
-    <a href="#worlds" data-nav>Worlds</a>
-    <a href="/aboutus" data-nav>About</a>
-    <a href="/HackMe.html" data-nav>Hack Me</a>
-    <a href="/download-app.html" data-nav>Download App</a>
-    <a href="/admin.html" data-nav>Admin</a>
-    <button id="game-nav-open" data-nav type="button">Game</button>
-    <button id="system-open" data-nav type="button">System</button>
-  </nav>
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" role="status" aria-live="polite" aria-label="Loading">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="pl-count" aria-hidden="true"><span id="pl-num">0</span><sup>%</sup></div>
+  <p class="pl-text">Every project I ship builds <b>real skill</b></p>
+  <div class="pl-line"></div>
 </div>
 
-<!-- ============ ENVIRONMENT RIBBON ============ -->
-<aside id="env-ribbon" aria-label="Live environment readout">
-  <span class="env-loc" id="env-loc">Locating…</span>
-  <span class="env-dot" aria-hidden="true">·</span>
-  <span class="env-temp" id="env-temp">—</span>
-  <span class="env-dot" aria-hidden="true">·</span>
-  <span class="env-clock" id="env-clock">--:--</span>
-</aside>
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
 
-<!-- ============ SYSTEM PANEL ============ -->
-<div id="system-panel" aria-hidden="true">
-  <div class="system-inner">
-    <div class="system-head">
-      <span>SYSTEM DIAGNOSTIC</span>
-      <button id="system-close" aria-label="Close system panel">×</button>
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a class="logo" href="#top" aria-label="Aashir Rajpoot — home"><b>A</b>ASHIR.RAJPOOT</a>
+    <div class="nav-links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#contact">Contact</a><div class="nav-pages"><button class="pages-btn" type="button" aria-expanded="false" aria-haspopup="true">Pages<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></button><div class="pages-menu"><a href="index.html"><i>H</i><span>Home<small>Main portfolio</small></span></a><a href="aboutus.html"><i>A</i><span>About Me<small>Story & background</small></span></a><a href="classic.html"><i>C</i><span>Classic / Aashir OS<small>Original interactive homepage</small></span></a><a href="SocialMedia.html"><i>S</i><span>Social Media<small>All my profiles</small></span></a><a href="download-app.html"><i>D</i><span>Download App<small>Install the web app</small></span></a><a href="Happy%20Birthday%20dear.html"><i>B</i><span>Happy Birthday<small>A birthday journey</small></span></a><a href="AashirOslogin.html"><i>O</i><span>Aashir OS Login<small>Enter the OS desktop</small></span></a><a href="admin.html"><i>#</i><span>Admin<small>Private dashboard</small></span></a></div></div>
     </div>
-    <ul id="system-list">
-      <li><span class="sys-label">SYSTEM</span><span class="sys-value ok">ONLINE</span></li>
-      <li><span class="sys-label">ENVIRONMENT</span><span class="sys-value" id="sys-env">SYNCING</span></li>
-      <li><span class="sys-label">LOCATION</span><span class="sys-value" id="sys-loc">SEARCHING</span></li>
-      <li><span class="sys-label">TIME</span><span class="sys-value ok">LIVE</span></li>
-      <li><span class="sys-label">WEATHER</span><span class="sys-value" id="sys-weather">SYNCING</span></li>
-      <li><span class="sys-label">MOTION</span><span class="sys-value" id="sys-motion">ACTIVE</span></li>
-    </ul>
+    <a class="btn btn-red nav-cta" href="#contact">Let’s Talk</a>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <span class="m-label">All pages</span><a href="index.html" class="m-page">Home</a><a href="aboutus.html" class="m-page">About Me</a><a href="classic.html" class="m-page">Classic / Aashir OS</a><a href="SocialMedia.html" class="m-page">Social Media</a><a href="download-app.html" class="m-page">Download App</a><a href="Happy%20Birthday%20dear.html" class="m-page">Happy Birthday</a><a href="AashirOslogin.html" class="m-page">Aashir OS Login</a><a href="admin.html" class="m-page">Admin</a>
+    <a class="btn btn-red" href="#contact">Let’s Talk</a>
   </div>
-</div>
+</header>
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section id="top" class="hero">
-    <div class="hero-glyph" aria-hidden="true"><canvas id="glyph-canvas"></canvas></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-panel">
+    <div class="hero-smoke" aria-hidden="true"></div>
+    <div class="scene-wrap" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 1450 700" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <radialGradient id="gRed" cx="64%" cy="46%" r="62%"><stop offset="0" stop-color="#ff2a2a"/><stop offset=".38" stop-color="#d3121a"/><stop offset=".75" stop-color="#7a090e"/><stop offset="1" stop-color="#2a0406"/></radialGradient>
+        <radialGradient id="gRed2" cx="30%" cy="40%" r="75%"><stop offset="0" stop-color="#e5161e"/><stop offset=".55" stop-color="#8e0b11"/><stop offset="1" stop-color="#2c0507"/></radialGradient>
+        <linearGradient id="gLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070405"/><stop offset=".6" stop-color="#140607"/><stop offset="1" stop-color="#3a0709"/></linearGradient>
+        <linearGradient id="gRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4121a"/><stop offset=".45" stop-color="#7d0a10"/><stop offset="1" stop-color="#14070a"/></linearGradient>
+        <linearGradient id="gThin" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff2a2a"/><stop offset="1" stop-color="#8e0b11"/></linearGradient>
+        <clipPath id="cL"><polygon points="0,0 270,0 580,410 440,700 0,700"/></clipPath>
+        <filter id="blur14" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <g class="shard s1"><polygon points="0,0 270,0 580,410 440,700 0,700" fill="url(#gLeft)"/>
+        <g clip-path="url(#cL)"><polyline points="270,0 580,410 440,700" fill="none" stroke="#e5161e" stroke-width="34" opacity=".38" filter="url(#blur14)"/></g>
+        <polyline class="edge thin" points="150,12 400,130"/></g>
+      <g class="shard s2"><polygon points="270,0 710,0 920,327 580,410" fill="url(#gRed2)"/><polygon points="710,0 1110,0 920,327" fill="url(#gRed)"/>
+        <polyline class="seam" points="330,60 520,120 690,190"/><polyline class="seam" points="560,40 640,160"/></g>
+      <g class="shard s3"><polygon points="580,410 920,327 1100,700 440,700" fill="url(#gRed2)"/>
+        <polyline class="seam" points="470,650 590,540"/><polyline class="seam" points="640,470 700,640"/></g>
+      <g class="shard s4"><polygon points="1110,0 1260,0 990,315 920,327" fill="url(#gThin)"/><polygon points="1260,0 1450,0 1450,700 1100,700 920,327 990,315" fill="url(#gRight)"/>
+        <ellipse cx="1280" cy="470" rx="170" ry="230" fill="#ff2a2a" opacity=".16" filter="url(#blur14)"/></g>
+      <image class="scene-person" href="aashir-cutout.webp" x="682" y="-69" width="507" height="769" preserveAspectRatio="xMidYMax meet" fetchpriority="high" decoding="async"/>
+      <g class="bands">
+        <polyline class="band" points="270,0 580,410 440,700"/>
+        <polyline class="band" points="580,410 920,327"/>
+        <polyline class="band" points="710,0 920,327 1100,700"/>
+        <polyline class="band" points="1110,0 920,327"/>
+        <polyline class="band b-sm" points="1260,0 990,315 920,327"/>
+        <polyline class="band b-xs" points="140,8 390,128"/>
+        <polyline class="band b-xs" points="455,665 565,545"/>
+        <polyline class="edge" points="1121,6 934,318"/>
+        <polyline class="edge" points="1272,6 1002,318"/>
+        <polyline class="edge" points="288,0 592,402"/>
+        <polyline class="edge" points="596,402 906,326"/>
+      </g>
+    </svg>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="theme-badge" id="theme-badge" aria-hidden="true"></p>
-        <p class="hero-kicker"><span class="kicker-line"></span>MUHAMMAD AASHIR ABBAS</p>
-        <h1 class="hero-name" aria-label="Muhammad Aashir Abbas — Cyber Security Student, Web Developer &amp; Digital Creator">
-          <span class="name-line" id="cz-name-hero">Muhammad Aashir Abbas</span>
-          <span class="name-line name-line-em">Cyber Security Student, Web Developer &amp; Digital Creator</span>
-        </h1>
-        <p class="hero-role">Digital Creator — Technology, Security &amp; Design</p>
-        <button id="os-enter" type="button"><i></i>Enter Aashir OS</button>
-      </div>
-
-      <div class="hero-portrait" id="hero-portrait" tabindex="0" aria-label="Muhammad Aashir Abbas — long press for an identity animation">
-        <span class="portrait-corner tl"></span><span class="portrait-corner tr"></span>
-        <span class="portrait-corner bl"></span><span class="portrait-corner br"></span>
-        <div class="portrait-glow"></div>
-        <img src="./aashir-profile.jpeg" alt="Portrait of Muhammad Aashir Abbas" id="portrait-img" width="608" height="923">
-        <span class="portrait-caption">No. 001 — Founder's Portrait</span>
+    <div class="hero-copy">
+      <span class="eyebrow">Digital Creator • Cyber Security Student</span>
+      <h1 class="hero-name" id="hero-title"><small>Muhammad Aashir Abbas</small>Aashir<br>Rajpoot</h1>
+      <p class="hero-sub">Cyber Security Student<s>/</s>Web Developer<s>/</s>Digital Creator</p>
+      <p class="hero-tag">Turning ideas about technology, security and design into interfaces people can actually open and use.</p>
+      <div class="hero-btns">
+        <a class="btn btn-outline" href="#work">View My Work <span class="ico" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+        <a class="btn btn-dark" href="#contact">Get In Touch</a>
       </div>
     </div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </div>
+</section>
 
-    <div class="hero-hint" aria-hidden="true">
-      <span>SCROLL TO ENTER</span>
-      <div class="hint-line"></div>
+<!-- ============ STATS ============ -->
+<section class="stats" aria-label="At a glance">
+  <div class="stats-card" data-reveal>
+    <div class="stat"><b data-count="7" data-suffix="">0</b><i></i><span>Web projects live</span></div>
+    <div class="stat"><b data-count="3" data-suffix="">0</b><i></i><span>Year IT diploma (DAE)</span></div>
+    <div class="stat"><b data-count="7" data-suffix="">0</b><i></i><span>Online profiles</span></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS (pinned, scrubbed) ============ -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-glow" aria-hidden="true"></div>
+  <div class="work-stage">
+    <div class="work-head">
+      <span class="eyebrow">Featured Works</span>
+      <h2 class="h-xl h-section" id="work-title">Projects<span class="dot">.</span></h2>
+      <span class="underline" aria-hidden="true"></span>
+      <a class="pill-link" href="#contact" data-service="details about your projects"><i></i>Ask For Project Details</a>
     </div>
-  </section>
-
-  <!-- ============ MARQUEE ============ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>DIGITAL UNIVERSE&nbsp;</span><span>—</span><span>&nbsp;TECHNOLOGY&nbsp;</span><span>—</span><span>&nbsp;SECURITY&nbsp;</span><span>—</span><span>&nbsp;DESIGN&nbsp;</span><span>—</span>
-      <span>DIGITAL UNIVERSE&nbsp;</span><span>—</span><span>&nbsp;TECHNOLOGY&nbsp;</span><span>—</span><span>&nbsp;SECURITY&nbsp;</span><span>—</span><span>&nbsp;DESIGN&nbsp;</span><span>—</span>
+    <div class="work-grid">
+        <a class="tile" href="https://aashir-rajpoot.github.io/Aashir-Portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Open Portfolio in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></span><span class="num">01</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Portfolio</b><span>Personal · Professional</span></span>
+        </a>
+        <a class="tile" href="https://aashir-rajpoot.github.io/aashirgallery/" target="_blank" rel="noopener noreferrer" aria-label="Open My Gallery in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="num">02</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>My Gallery</b><span>Photography · Visual</span></span>
+        </a>
+        <a class="tile" href="https://aashir-rajpoot.github.io/AashirRajpoot-Weather/" target="_blank" rel="noopener noreferrer" aria-label="Open Weather in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 9.5 4.3 4.3 0 0117.5 18H7z"/></svg></span><span class="num">03</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Weather</b><span>Atmosphere · Sky</span></span>
+        </a>
+        <a class="tile" href="https://aashir-rajpoot.github.io/Aashirrajpootdictionary/" target="_blank" rel="noopener noreferrer" aria-label="Open Dictionary in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z"/><path d="M8 7h8"/></svg></span><span class="num">04</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Dictionary</b><span>Knowledge · Language</span></span>
+        </a>
+        <a class="tile" href="classic.html#os" aria-label="Open Aashir OS">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2L7 13M12 13h4"/></svg></span><span class="num">05</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Aashir OS</b><span>Interactive · Desktop</span></span>
+        </a>
+        <a class="tile" href="https://aashir-rajpoot.github.io/aashir-expense-tracker/" target="_blank" rel="noopener noreferrer" aria-label="Open Expense Tracker in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="16.5" cy="13.5" r="1.3"/></svg></span><span class="num">06</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Expense Tracker</b><span>Finance · Data</span></span>
+        </a>
+        <a class="tile" href="https://aashir-rajpoot.github.io/quranread/" target="_blank" rel="noopener noreferrer" aria-label="Open Quran Read in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v13.5"/></svg></span><span class="num">07</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Quran Read</b><span>Reading · Reflection</span></span>
+        </a>
+        <a class="tile" href="Happy%20Birthday%20dear.html" target="_blank" rel="noopener noreferrer" aria-label="Open Happy Birthday Dear in a new tab">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S9.5 3 7.5 4.7 9 8 12 8zm0 0s2.5-5 4.5-3.3S15 8 12 8z"/></svg></span><span class="num">08</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Happy Birthday Dear</b><span>Interactive · Celebration</span></span>
+        </a>
+        <a class="tile" href="classic.html#game" aria-label="Open Offline Fighter">
+          <span class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="4"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"/></svg></span><span class="num">09</span><span class="go" aria-hidden="true">↗</span>
+          <span class="cap"><b>Offline Fighter</b><span>Game · Offline</span></span>
+        </a>
     </div>
   </div>
+</section>
 
-  <!-- ============ DIGITAL WORLDS — EDITORIAL INDEX ============ -->
-  <section id="worlds" class="worlds">
-    <div class="worlds-head">
-      <span class="eyebrow">Index — I</span>
-      <h2>Digital Worlds</h2>
-      <p>Seven independent projects, each on its own domain. Select one to enter.</p>
-      <button id="shuffle-btn" type="button">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h4l6 10h5M3 17h4l2.5-4.2M14 7h6M17 4l3 3-3 3"/></svg>
-        Shuffle
-      </button>
-    </div>
-
-    <ul class="index-list" id="index-list">
-
-      <li class="index-row" data-accent="197,164,108" data-url="https://aashir-rajpoot.github.io/Aashir-Portfolio/" tabindex="0" role="button" aria-label="Open Portfolio in a new tab">
-        <span class="row-index">01</span>
-        <span class="row-title">Portfolio</span>
-        <span class="row-tag">Personal · Professional</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row" data-accent="217,181,140" data-url="https://aashir-rajpoot.github.io/aashirgallery/" tabindex="0" role="button" aria-label="Open My Gallery in a new tab">
-        <span class="row-index">02</span>
-        <span class="row-title">My Gallery</span>
-        <span class="row-tag">Photography · Visual</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row" data-accent="163,187,217" data-url="https://aashir-rajpoot.github.io/AashirRajpoot-Weather/" tabindex="0" role="button" aria-label="Open Weather in a new tab">
-        <span class="row-index">03</span>
-        <span class="row-title">Weather</span>
-        <span class="row-tag">Atmosphere · Sky</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row" data-accent="212,197,150" data-url="https://aashir-rajpoot.github.io/Aashirrajpootdictionary/" tabindex="0" role="button" aria-label="Open Dictionary in a new tab">
-        <span class="row-index">04</span>
-        <span class="row-title">Dictionary</span>
-        <span class="row-tag">Knowledge · Language</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row" data-accent="168,196,178" data-url="https://aashir-rajpoot.github.io/aashir-expense-tracker/" tabindex="0" role="button" aria-label="Open Expense Tracker in a new tab">
-        <span class="row-index">05</span>
-        <span class="row-title">Expense Tracker</span>
-        <span class="row-tag">Finance · Data</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row index-quran" data-accent="201,180,138" data-url="https://aashir-rajpoot.github.io/quranread/" tabindex="0" role="button" aria-label="Open Quran Read in a new tab">
-        <span class="row-index">06</span>
-        <span class="row-title">Quran Read</span>
-        <span class="row-tag">Reading · Reflection</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-      <li class="index-row" data-accent="232,143,176" data-url="Happy%20Birthday%20dear.html" tabindex="0" role="button" aria-label="Open Happy Birthday Dear in a new tab">
-        <span class="row-index">07</span>
-        <span class="row-title">Happy Birthday Dear</span>
-        <span class="row-tag">Interactive · Celebration</span>
-        <span class="row-arrow" aria-hidden="true">↗</span>
-      </li>
-
-    </ul>
-
-    <div class="preview-float" id="preview-float" aria-hidden="true">
-      <span class="preview-ring"></span>
-      <span class="preview-label">Enter</span>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT (PREVIEW) ============ -->
-  <section id="about" class="about-page">
-
-    <!-- WHO I AM — SHORT PREVIEW -->
-    <div class="about-block about-intro" id="who-i-am" data-reveal>
-      <span class="eyebrow">Index — II</span>
-      <h2>Who Is Aashir?</h2>
-      <p class="about-lede">Muhammad Aashir Abbas — known professionally as Aashir Rajpoot — is a digital creator who learns by shipping, turning ideas about technology, security and design into interfaces people can actually open and use.</p>
-      <p class="about-body">He's currently studying Cyber Security (3rd Semester) at The Islamia University of Bahawalpur, and has completed a 3-year DAE diploma in Information Technology at Government College of Technology, building small, functional web projects along the way — a gallery, a weather app, a dictionary, an expense tracker, a reading tool — each one a way to pick up a new piece of the stack by finishing something real.</p>
-      <a class="about-cta-btn" href="/aboutus" data-magnetic>View More About Me <span aria-hidden="true">→</span></a>
-    </div>
-
-    <!-- CONNECT -->
-    <div class="about-block about-connect" id="connect" data-reveal>
-      <span class="eyebrow">Index — VIII</span>
-      <h2>Connect With Me</h2>
-      <p class="about-lede">Find him online.</p>
-      <div class="connect-grid">
-        <a class="connect-link" href="https://www.facebook.com/share/1DmQ7qDxAf/" target="_blank" rel="noopener noreferrer me" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.5c0-.9.25-1.5 1.55-1.5H16.5V4.3C16.2 4.26 15.2 4.17 14 4.17c-2.4 0-4 1.46-4 4.14V10.5H7.5v3H10V21h3.5z"/></svg>
-          <span>Facebook</span>
-        </a>
-        <a class="connect-link" href="https://www.linkedin.com/in/muhammad-aashir-abbas-9679b0279" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H4V20h2.94V8.5zM5.47 4a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM20 20v-6.4c0-3.42-1.83-5.02-4.27-5.02-1.97 0-2.85 1.08-3.34 1.84V8.5H9.45c.04.86 0 11.5 0 11.5h2.94v-6.42c0-.34.02-.68.12-.93.28-.68.9-1.4 1.96-1.4 1.38 0 1.94 1.05 1.94 2.6V20H20z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a class="connect-link" href="https://www.instagram.com/aashirrajpoot757" target="_blank" rel="noopener noreferrer me" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          <span>Instagram</span>
-        </a>
-        <a class="connect-link" href="https://youtube.com/@aashirnovavax" target="_blank" rel="noopener noreferrer me" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.2-.4-4.7a2.9 2.9 0 00-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.9 2.9 0 00-2 2C2 8.8 2 12 2 12s0 3.2.4 4.7a2.9 2.9 0 002 2C6.1 19 12 19 12 19s5.9 0 7.6-.3a2.9 2.9 0 002-2C22 15.2 22 12 22 12zM10 15.3V8.7L15.8 12 10 15.3z"/></svg>
-          <span>YouTube</span>
-        </a>
-        <a class="connect-link" href="https://www.threads.com/@aashirrajpoot757" target="_blank" rel="noopener noreferrer me" aria-label="Threads">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c-5 0-8 3.2-8 8.7 0 5.6 3.2 9.3 8.3 9.3 3.6 0 5.7-1.7 5.7-4.4 0-2.1-1.4-3.4-3.7-3.7 1.7-.5 2.7-1.7 2.7-3.3 0-2.3-1.9-3.7-4.6-3.7-2 0-3.6.8-4.5 2.1"/></svg>
-          <span>Threads</span>
-        </a>
-        <a class="connect-link" id="github-demo-card" href="https://github.com/Aashir-Rajpoot" target="_blank" rel="noopener noreferrer me" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.38 6.84 9.74.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 015 0c1.9-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.02 10.02 0 0022 12.26C22 6.58 17.52 2 12 2z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="connect-link" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer me" aria-label="Fiverr">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 21V10.5M8 10.5c0-2.2 1.3-3.5 3.5-3.5H13M5 10.5h9M15 21v-8M15 13h4M15 13c0-1.3 1-2 2-2h2"/><circle cx="17" cy="6" r="1"/></svg>
-          <span>Fiverr</span>
-        </a>
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div class="about-copy">
+      <span class="eyebrow" data-reveal>The story behind the work</span>
+      <h2 class="h-xl h-section" id="about-title" data-reveal="blur" style="--i:1;margin-top:14px">About<br>Aashir<span class="dot">.</span><span class="underline" aria-hidden="true"></span></h2>
+      <div class="bio-card glass" data-reveal style="--i:2">
+        <p>Muhammad Aashir Abbas — known professionally as Aashir Rajpoot — is a digital creator who learns by shipping, turning ideas about technology, security and design into interfaces people can actually open and use.</p>
+        <p>He’s currently studying Cyber Security (3rd Semester) at The Islamia University of Bahawalpur, and has completed a 3-year DAE diploma in Information Technology at Government College of Technology, building small, functional web projects along the way — a gallery, a weather app, a dictionary, an expense tracker, a reading tool — each one a way to pick up a new piece of the stack by finishing something real.</p>
+        <div class="chips"><span class="chip">Cyber Security</span><span class="chip">Ethical Hacking Fundamentals</span><span class="chip">Networking &amp; IT Infrastructure</span><span class="chip">Cloud</span><span class="chip">Web &amp; Frontend</span><span class="chip">Design &amp; UI/UX</span><span class="chip">E-Commerce</span><span class="chip">Digital Marketing</span><span class="chip">Data Analytics</span><span class="chip">Amazon Virtual Assistant</span><span class="chip">Content Creation &amp; Photography</span><span class="chip">Problem Solving &amp; Project Management</span></div>
       </div>
+      <a class="btn btn-outline" href="/aboutus" data-reveal style="--i:3">View More About Me <span class="ico" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
+    <div class="hang-wrap" data-reveal="soft" style="--i:2">
+      <figure class="hang" style="margin:0">
+        <span class="nail" aria-hidden="true"></span>
+        <svg class="ropes" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="6" x2="12" y2="70"/><line x1="50" y1="6" x2="88" y2="70"/></svg>
+        <div class="frame"><div class="frame-in"><img src="Aashir Abbas.jpeg" width="654" height="882" alt="Muhammad Aashir Abbas in a black shirt and tan waistcoat" loading="lazy" decoding="async"></div></div>
+        <figcaption class="frame-cap">Muhammad Aashir Abbas</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-    <!-- FAQ -->
-    <div class="about-block about-faq" id="faq" data-reveal>
-      <span class="eyebrow">Index — IX</span>
-      <h2>Frequently Asked Questions</h2>
-      <p class="about-lede">Everything you need to know about Muhammad Aashir Abbas.</p>
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="narrow">
+    <div class="sec-head"><span class="eyebrow" data-reveal>What I can do</span>
+      <h2 class="h-xl h-section" id="services-title" data-reveal="blur" style="--i:1">Services<span class="dot">.</span></h2><span class="underline" aria-hidden="true"></span></div>
+    <div class="svc-list">
+        <article class="svc glass" data-reveal="soft" style="--i:0">
+          <span class="n">01</span>
+          <div><h3>Web &amp; Frontend Development</h3><p>Portfolio sites, utility apps and digital tools — built to ship and to work.</p></div>
+          <a class="quote" href="#contact" data-service="Web & Frontend Development">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="Web &amp; Frontend Development — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc glass" data-reveal="soft" style="--i:1">
+          <span class="n">02</span>
+          <div><h3>Design &amp; UI/UX</h3><p>Interfaces with a clear hierarchy, considered motion and a consistent visual language.</p></div>
+          <a class="quote" href="#contact" data-service="Design & UI/UX">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="Design &amp; UI/UX — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc glass" data-reveal="soft" style="--i:2">
+          <span class="n">03</span>
+          <div><h3>E-Commerce</h3><p>Setting up and presenting online stores and product pages.</p></div>
+          <a class="quote" href="#contact" data-service="E-Commerce">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="E-Commerce — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc glass" data-reveal="soft" style="--i:3">
+          <span class="n">04</span>
+          <div><h3>Digital Marketing</h3><p>Practical digital marketing support for small brands and personal pages.</p></div>
+          <a class="quote" href="#contact" data-service="Digital Marketing">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="Digital Marketing — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc glass" data-reveal="soft" style="--i:4">
+          <span class="n">05</span>
+          <div><h3>Data Analytics</h3><p>Turning raw data into readable insight — backed by a data analytics certificate.</p></div>
+          <a class="quote" href="#contact" data-service="Data Analytics">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="Data Analytics — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="svc glass" data-reveal="soft" style="--i:5">
+          <span class="n">06</span>
+          <div><h3>Amazon Virtual Assistant</h3><p>Product research and listing support — backed by an Amazon VA certificate.</p></div>
+          <a class="quote" href="#contact" data-service="Amazon Virtual Assistant">Custom quote</a>
+          <a class="arrow" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer" aria-label="Amazon Virtual Assistant — view on Fiverr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+    </div>
+    <p class="svc-note" data-reveal>Available for freelance collaboration on <a href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer me">Fiverr</a> or by <a href="#contact">email</a>.</p>
+  </div>
+</section>
 
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="sec-head"><span class="eyebrow" data-reveal>Expertise &amp; tools</span>
+    <h2 class="h-xl h-section" id="skills-title" data-reveal="blur" style="--i:1">Skills<span class="dot">.</span></h2><span class="underline" aria-hidden="true"></span></div>
+  <div class="skill-grid">
+        <article class="skill glass" data-reveal style="--i:0">
+          <div class="skill-top"><div><h3>Cyber Security</h3><small>BS studies · Ethical hacking basics</small></div><span class="badge">STUDYING</span></div>
+          <div class="bar" role="img" aria-label="Cyber Security level indicator"><i style="--lvl:55%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:1">
+          <div class="skill-top"><div><h3>Networking &amp; IT Infrastructure</h3><small>3-year DAE diploma</small></div><span class="badge">DIPLOMA</span></div>
+          <div class="bar" role="img" aria-label="Networking &amp; IT Infrastructure level indicator"><i style="--lvl:70%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:0">
+          <div class="skill-top"><div><h3>Web &amp; Frontend</h3><small>Seven live projects</small></div><span class="badge">PROJECTS</span></div>
+          <div class="bar" role="img" aria-label="Web &amp; Frontend level indicator"><i style="--lvl:80%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:1">
+          <div class="skill-top"><div><h3>Design &amp; UI/UX</h3><small>Interfaces &amp; visual design</small></div><span class="badge">PROJECTS</span></div>
+          <div class="bar" role="img" aria-label="Design &amp; UI/UX level indicator"><i style="--lvl:70%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:0">
+          <div class="skill-top"><div><h3>Data Analytics</h3><small>Certificate earned</small></div><span class="badge">CERTIFIED</span></div>
+          <div class="bar" role="img" aria-label="Data Analytics level indicator"><i style="--lvl:65%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:1">
+          <div class="skill-top"><div><h3>Amazon Virtual Assistant</h3><small>Certificate earned</small></div><span class="badge">CERTIFIED</span></div>
+          <div class="bar" role="img" aria-label="Amazon Virtual Assistant level indicator"><i style="--lvl:65%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:0">
+          <div class="skill-top"><div><h3>Python</h3><small>Course certificate</small></div><span class="badge">CERTIFIED</span></div>
+          <div class="bar" role="img" aria-label="Python level indicator"><i style="--lvl:55%"></i></div>
+        </article>
+        <article class="skill glass" data-reveal style="--i:1">
+          <div class="skill-top"><div><h3>Content &amp; Photography</h3><small>Visual storytelling</small></div><span class="badge">PRACTICE</span></div>
+          <div class="bar" role="img" aria-label="Content &amp; Photography level indicator"><i style="--lvl:70%"></i></div>
+        </article>
+  </div>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section class="section tools" id="toolkit" aria-labelledby="tools-title">
+  <div class="sec-head"><span class="eyebrow" data-reveal>Built with</span>
+    <h2 class="h-xl h-section" id="tools-title" data-reveal="blur" style="--i:1">My Toolkit<span class="dot">.</span></h2><span class="underline" aria-hidden="true"></span></div>
+  <div class="marquee" role="list" aria-label="Technologies used across my projects">
+    <div class="mq-row"><div class="mq-track"><span class="tool"><em style="--c:#e34f26">H5</em>HTML5</span><span class="tool"><em style="--c:#1572b6">C3</em>CSS3</span><span class="tool"><em style="--c:#b89b00">JS</em>JavaScript</span><span class="tool"><em style="--c:#3776ab">Py</em>Python</span><span class="tool"><em style="--c:#e8710a">Fb</em>Firebase</span><span class="tool"><em style="--c:#3b3b42">Gh</em>GitHub</span><span class="tool"><em style="--c:#e34f26">H5</em>HTML5</span><span class="tool"><em style="--c:#1572b6">C3</em>CSS3</span><span class="tool"><em style="--c:#b89b00">JS</em>JavaScript</span><span class="tool"><em style="--c:#3776ab">Py</em>Python</span><span class="tool"><em style="--c:#e8710a">Fb</em>Firebase</span><span class="tool"><em style="--c:#3b3b42">Gh</em>GitHub</span></div></div>
+    <div class="mq-row rev"><div class="mq-track"><span class="tool"><em style="--c:#f38020">Cf</em>Cloudflare</span><span class="tool"><em style="--c:#e37400">GA</em>Google Analytics</span><span class="tool"><em style="--c:#5a0fc8">PW</em>PWA</span><span class="tool"><em style="--c:#c4121a">Cv</em>Canvas API</span><span class="tool"><em style="--c:#2f80ed">OM</em>Open-Meteo API</span><span class="tool"><em style="--c:#0f8a6a">SW</em>Service Workers</span><span class="tool"><em style="--c:#f38020">Cf</em>Cloudflare</span><span class="tool"><em style="--c:#e37400">GA</em>Google Analytics</span><span class="tool"><em style="--c:#5a0fc8">PW</em>PWA</span><span class="tool"><em style="--c:#c4121a">Cv</em>Canvas API</span><span class="tool"><em style="--c:#2f80ed">OM</em>Open-Meteo API</span><span class="tool"><em style="--c:#0f8a6a">SW</em>Service Workers</span></div></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="narrow">
+    <div class="sec-head"><span class="eyebrow" data-reveal>Good to know</span>
+      <h2 class="h-xl h-section" id="faq-title" data-reveal="blur" style="--i:1">Questions<span class="dot">.</span></h2><span class="underline" aria-hidden="true"></span>
+      <p style="max-width:48ch;margin-top:6px" data-reveal>Everything you need to know about Muhammad Aashir Abbas.</p></div>
       <div class="faq-list" id="faq-list">
 
         <div class="faq-item">
@@ -700,806 +714,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
       </div>
-    </div>
+  </div>
+</section>
 
-  </section>
-
-  <!-- ============ CLOSING / SYSTEM ============ -->
-  <section id="closing" class="closing">
-    <span class="eyebrow">Index — IX</span>
-    <p class="closing-line">The universe never<br>stops evolving.</p>
-    <p class="closing-name" id="cz-name-closing">Muhammad Aashir Abbas</p>
-    <div class="closing-links">
-      <a href="#top">Back to Top</a>
-      <a href="#worlds">Projects</a>
-      <a href="/aboutus">About</a>
-      <a href="/HackMe.html">Hack Me</a>
-      <a href="/download-app.html">Download App</a>
-      <a href="#connect">Contact</a>
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="narrow">
+    <div class="sec-head"><span class="eyebrow" data-reveal>Get in touch</span>
+      <h2 class="h-xl h-section" id="contact-title" data-reveal="blur" style="--i:1">Contact<span class="dot">.</span></h2><span class="underline" aria-hidden="true"></span></div>
+    <div class="contact-rows">
+      <a class="c-row glass" href="mailto:aashirrajpoot757@gmail.com" data-reveal style="--i:0">
+        <span class="c-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span><small>Email</small><b>aashirrajpoot757@gmail.com</b></span>
+      </a>
+      <a class="c-row glass" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer me" data-reveal style="--i:1">
+        <span class="c-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V10.5M8 10.5c0-2.2 1.3-3.5 3.5-3.5H13M5 10.5h9M15 21v-8M15 13h4"/></svg></span>
+        <span><small>Hire me</small><b>Fiverr profile</b></span>
+      </a>
+      <form class="form glass" id="contact-form" data-to="aashirrajpoot757@gmail.com" data-reveal style="--i:2" novalidate>
+        <div class="f-2">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+          <div class="field"><label for="f-mail">Your email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell me about your project, your goals and your timeline…" required></textarea></div>
+        <div class="form-foot"><button class="btn btn-silver" type="submit">Send Message</button><p class="form-msg" id="form-msg" role="status" aria-live="polite"></p></div>
+      </form>
     </div>
-  </section>
+    <div class="socials" data-reveal>
+        <a href="https://www.facebook.com/share/1DmQ7qDxAf/" target="_blank" rel="noopener noreferrer me">Facebook</a>
+        <a href="https://www.linkedin.com/in/muhammad-aashir-abbas-9679b0279" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        <a href="https://www.instagram.com/aashirrajpoot757" target="_blank" rel="noopener noreferrer me">Instagram</a>
+        <a href="https://youtube.com/@aashirnovavax" target="_blank" rel="noopener noreferrer me">YouTube</a>
+        <a href="https://www.threads.com/@aashirrajpoot757" target="_blank" rel="noopener noreferrer me">Threads</a>
+        <a href="https://github.com/Aashir-Rajpoot" target="_blank" rel="noopener noreferrer me">GitHub</a>
+        <a href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer me">Fiverr</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer id="site-footer">
-  <span>© <span id="year"></span> Aashir X</span>
-  <span id="cz-name-footer">Muhammad Aashir Abbas</span>
-  <a href="/admin.html" id="footer-admin-btn"><i></i>Admin</a>
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="foot">
+    <div><a class="logo" href="#top"><b>A</b>ASHIR.RAJPOOT</a><p>Muhammad Aashir Abbas — Cyber Security student, web developer &amp; digital creator.</p></div>
+    <nav aria-label="Footer">
+      <a href="#top">Home</a><a href="/aboutus">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      <a href="classic.html#os">Aashir OS</a><a href="/HackMe.html">Hack Me</a><a href="/download-app.html">Download App</a><a href="/admin.html">Admin</a><a class="danger" href="/DeleteAashir.html">⚠ Delete Aashir</a>
+    </nav>
+  </div>
+  <p class="copy">© <span id="year"></span> Aashir Rajpoot. All rights reserved.</p>
 </footer>
 
-<!-- ============ PORTAL LAUNCH TRANSITION ============ -->
-<div id="launch-overlay" aria-hidden="true">
-  <span id="launch-title"></span>
-</div>
-
-<!-- ============ AASHIR OS ============ -->
-<div id="aashir-os" aria-hidden="true">
-  <div class="os-shell">
-    <div id="os-boot" aria-hidden="true">
-      <span class="os-boot-title">AASHIR OS</span>
-      <span class="os-boot-status" id="os-boot-status">INITIALIZING…</span>
-      <div class="os-boot-bar"><span id="os-boot-fill"></span></div>
-    </div>
-
-    <header class="os-topbar">
-      <div class="os-brand">AASHIR OS <span class="os-ver">v2.6.0 // STABLE</span></div>
-      <div class="os-clock">
-        <span id="os-date">—</span>
-        <span id="os-time">--:--:--</span>
-        <span class="os-status"><i></i>SYSTEM ONLINE</span>
-      </div>
-      <button id="os-exit" type="button">EXIT OS ×</button>
-    </header>
-
-    <div class="os-body">
-      <nav class="os-nav" id="os-nav" aria-label="AASHIR OS modules">
-        <button data-mod="system" class="active" type="button"><span class="os-nav-num">01</span>System</button>
-        <button data-mod="identity" type="button"><span class="os-nav-num">02</span>Identity</button>
-        <button data-mod="projects" type="button"><span class="os-nav-num">03</span>Projects</button>
-        <button data-mod="skills" type="button"><span class="os-nav-num">04</span>Skills</button>
-        <button data-mod="experience" type="button"><span class="os-nav-num">05</span>Experience</button>
-        <button data-mod="archive" type="button"><span class="os-nav-num">06</span>Archive</button>
-        <button data-mod="terminal" type="button"><span class="os-nav-num">07</span>Terminal</button>
-        <button data-mod="contact" type="button"><span class="os-nav-num">08</span>Contact</button>
-        <button data-mod="game" type="button"><span class="os-nav-num">09</span>Game</button>
-        <a href="AashirOslogin.html" id="os-nav-login" class="os-nav-login-link"><span class="os-nav-num">10</span>Login</a>
-      </nav>
-
-      <main class="os-main" id="os-main">
-
-        <!-- SYSTEM -->
-        <section class="os-mod active" data-mod-panel="system">
-          <div class="os-system-grid">
-            <div>
-              <p class="os-welcome">WELCOME BACK,</p>
-              <h2 class="os-welcome-name">Muhammad<br>Aashir Abbas</h2>
-              <p class="os-welcome-role">Digital Creator • Technology • Security • Design</p>
-              <div class="os-init" id="os-init"></div>
-              <div class="os-panel">
-                <h3>Quick Info</h3>
-                <ul class="os-info-list">
-                  <li><span>Focus</span><span>Technology, Security &amp; Design</span></li>
-                  <li><span>Studying</span><span>Cyber Security — 3rd Semester</span></li>
-                  <li><span>University</span><span>The Islamia University of Bahawalpur</span></li>
-                  <li><span>Diploma</span><span>DAE, Information Technology</span></li>
-                  <li><span>Location</span><span id="os-location">Detecting…</span></li>
-                </ul>
-              </div>
-            </div>
-            <div>
-              <figure class="os-portrait">
-                <img src="./aashir-profile.jpeg" alt="Portrait of Muhammad Aashir Abbas" width="608" height="923">
-                <figcaption>No. 001 — Founder's Portrait</figcaption>
-              </figure>
-              <div class="os-panel">
-                <h3>System Status</h3>
-                <ul class="os-status-list" id="os-status-list">
-                  <li><span><span class="dot"></span>Portfolio</span><span class="ok">Online</span></li>
-                  <li><span><span class="dot"></span>Projects (6)</span><span class="ok">Linked</span></li>
-                  <li><span><span class="dot"></span>Theme Engine</span><span class="ok" id="os-theme-status">Synced</span></li>
-                  <li><span><span class="dot"></span>Motion</span><span class="ok" id="os-motion-status">Active</span></li>
-                </ul>
-              </div>
-              <div class="os-panel">
-                <h3>System Activity</h3>
-                <ul class="os-log-list" id="os-log-list"></ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- IDENTITY -->
-        <section class="os-mod" data-mod-panel="identity">
-          <span class="os-eyebrow">Module — 02</span>
-          <h2 class="os-h">Identity</h2>
-          <div class="os-identity-grid">
-            <div class="os-id-card"><span class="os-id-label">Full Name</span><span class="os-id-value">Muhammad Aashir Abbas</span></div>
-            <div class="os-id-card"><span class="os-id-label">Professional Name</span><span class="os-id-value">Aashir Rajpoot</span></div>
-            <div class="os-id-card"><span class="os-id-label">Focus</span><span class="os-id-value">Technology, Security &amp; Design</span></div>
-            <div class="os-id-card"><span class="os-id-label">Location</span><span class="os-id-value" id="os-id-location">Detecting…</span></div>
-          </div>
-          <div class="os-panel">
-            <h3>Education</h3>
-            <div class="os-edu-list">
-              <div class="os-edu-row"><span>Cyber Security — The Islamia University of Bahawalpur</span><span class="os-edu-tag cur">3rd Semester · Current</span></div>
-              <div class="os-edu-row"><span>DAE — Information Technology (IT) — Government College of Technology</span><span class="os-edu-tag">3-Year Diploma · Completed</span></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="os-mod" data-mod-panel="projects">
-          <span class="os-eyebrow">Module — 03</span>
-          <h2 class="os-h">Projects — Installed Applications</h2>
-          <div class="os-app-grid" id="os-app-grid"></div>
-        </section>
-
-        <!-- SKILLS -->
-        <section class="os-mod" data-mod-panel="skills">
-          <span class="os-eyebrow">Module — 04</span>
-          <h2 class="os-h">Skills</h2>
-          <div id="os-skills-body"></div>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section class="os-mod" data-mod-panel="experience">
-          <span class="os-eyebrow">Module — 05</span>
-          <h2 class="os-h">Experience Log</h2>
-          <div class="os-timeline">
-            <div class="os-time-row">
-              <span class="os-time-tag">Current</span>
-              <div><p class="os-time-title">Cyber Security — 3rd Semester, The Islamia University of Bahawalpur</p><p class="os-time-desc">Studying Cyber Security has sharpened how he approaches every project — spotting weak points, designing defensively, and never trusting input blindly.</p></div>
-            </div>
-            <div class="os-time-row">
-              <span class="os-time-tag">Completed</span>
-              <div><p class="os-time-title">DAE — Information Technology (3-Year Diploma), Government College of Technology</p><p class="os-time-desc">A grounding in systems, networks and how they hold together — the foundation behind his infrastructure and security work.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ARCHIVE -->
-        <section class="os-mod" data-mod-panel="archive">
-          <span class="os-eyebrow">Module — 06</span>
-          <h2 class="os-h">Archive</h2>
-          <div class="os-panel">
-            <h3>Certificates &amp; Credentials</h3>
-            <p class="os-archive-note">Six verified certificates — Cyber Security-adjacent training, Data Visualization with Python, Data Analytics, Virtual Assistant (Amazon) and academic records. <a class="os-archive-link" href="/aboutus#certificates">View them on the About page →</a></p>
-          </div>
-          <div class="os-panel">
-            <h3>Why I Build</h3>
-            <ul class="os-why-list">
-              <li><span class="os-why-num">01</span><span>Learning by implementation — finishing a real project teaches more than any tutorial.</span></li>
-              <li><span class="os-why-num">02</span><span>Solving small, practical problems with something people can actually use.</span></li>
-              <li><span class="os-why-num">03</span><span>Experimenting with new tools and technology in a low-stakes, hands-on way.</span></li>
-              <li><span class="os-why-num">04</span><span>Combining design and function so a project looks right and works right.</span></li>
-              <li><span class="os-why-num">05</span><span>Improving with every project — each one a little better than the last.</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- TERMINAL -->
-        <section class="os-mod" data-mod-panel="terminal">
-          <span class="os-eyebrow">Module — 07</span>
-          <h2 class="os-h">Terminal</h2>
-          <div class="os-term">
-            <div class="os-term-out" id="os-term-out"></div>
-            <div class="os-term-in">
-              <span>aashir@os:~$</span>
-              <input id="os-term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
-            </div>
-          </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section class="os-mod" data-mod-panel="contact">
-          <span class="os-eyebrow">Module — 08</span>
-          <h2 class="os-h">Contact</h2>
-          <div class="os-contact-grid">
-            <a class="os-contact-link" href="https://www.facebook.com/share/1DmQ7qDxAf/" target="_blank" rel="noopener noreferrer me">Facebook</a>
-            <a class="os-contact-link" href="https://www.linkedin.com/in/muhammad-aashir-abbas-9679b0279" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
-            <a class="os-contact-link" href="https://www.instagram.com/aashirrajpoot757" target="_blank" rel="noopener noreferrer me">Instagram</a>
-            <a class="os-contact-link" href="https://youtube.com/@aashirnovavax" target="_blank" rel="noopener noreferrer me">YouTube</a>
-            <a class="os-contact-link" href="https://www.threads.com/@aashirrajpoot757" target="_blank" rel="noopener noreferrer me">Threads</a>
-            <a class="os-contact-link" href="https://github.com/Aashir-Rajpoot" target="_blank" rel="noopener noreferrer me">GitHub</a>
-            <a class="os-contact-link" href="https://www.fiverr.com/s/NeBWVEN" target="_blank" rel="noopener noreferrer me">Fiverr</a>
-          </div>
-        </section>
-
-        <!-- GAME -->
-        <section class="os-mod" data-mod-panel="game">
-          <span class="os-eyebrow">Module — 09</span>
-          <h2 class="os-h">Game</h2>
-          <div class="os-panel">
-            <h3>Offline Fighter</h3>
-            <p>Play my original offline fighting game — 8 original characters, unique fighting styles and stats, combos, special and ultimate moves, blocking, dashing, CPU AI with difficulty levels, and full keyboard/touch controls. Runs entirely in this browser, online or offline, with no download, login, or server required.</p>
-            <button type="button" id="os-btn-play-game" class="about-cta-btn">Play Game <span aria-hidden="true">→</span></button>
-          </div>
-        </section>
-
-      </main>
-    </div>
-  </div>
-</div>
-
-<div class="os-window-layer" id="os-window-layer" aria-hidden="true">
-  <div class="os-window" id="os-window">
-    <div class="os-window-head">
-      <span id="os-window-id">PROJECT 001</span>
-      <button id="os-window-close" type="button" aria-label="Close">×</button>
-    </div>
-    <div class="os-window-body">
-      <h4 id="os-window-name"></h4>
-      <div class="os-window-meta">
-        <span>Type<b id="os-window-type"></b></span>
-        <span>Status<b>Live</b></span>
-      </div>
-      <p id="os-window-desc"></p>
-      <a class="os-window-open" id="os-window-link" href="#" target="_blank" rel="noopener noreferrer">Open Live Project ↗</a>
-    </div>
-  </div>
-</div>
-
-<!-- ============ HACK JOIN PROMPT (shown before normal portfolio experience) ============ -->
-<div class="hjoin-overlay" id="hjoinOverlay" aria-hidden="true">
-  <div class="hjoin-modal" id="hjoinModal" role="dialog" aria-modal="true" aria-labelledby="hjoinTitle">
-    <p class="hjoin-eyebrow">Security Notice</p>
-    <h3 id="hjoinTitle" class="hjoin-title" lang="ur" dir="rtl">کیا آپ Hacking System میں Join کرنا چاہتے ہیں؟</h3>
-    <div class="hjoin-actions">
-      <button type="button" class="hjoin-btn hjoin-yes" id="hjoinYes">YES</button>
-      <button type="button" class="hjoin-btn hjoin-no" id="hjoinNo">NO</button>
-    </div>
-  </div>
-</div>
-<style>
-  .hjoin-overlay{ position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:24px;
-    background:rgba(6,5,4,0.72); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
-    opacity:0; visibility:hidden; transition:opacity .45s var(--ease-soft), visibility 0s linear .45s; }
-  .hjoin-overlay.is-open{ opacity:1; visibility:visible; transition:opacity .45s var(--ease-soft), visibility 0s linear 0s; }
-  .hjoin-modal{ position:relative; width:100%; max-width:420px; padding:30px 26px 26px; border-radius:18px;
-    border:1px solid rgba(var(--gold),0.28); background:linear-gradient(180deg, rgba(255,255,255,0.97), rgba(250,248,244,0.98));
-    box-shadow:0 30px 80px -20px rgba(20,18,14,0.2), 0 0 0 1px rgba(20,18,14,0.05) inset, 0 0 60px -10px rgba(var(--gold),0.16);
-    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); text-align:center;
-    transform:translateY(18px) scale(.96); opacity:0; transition:transform .5s var(--ease), opacity .5s var(--ease-soft); }
-  .hjoin-overlay.is-open .hjoin-modal{ transform:translateY(0) scale(1); opacity:1; }
-  .hjoin-eyebrow{ font-family:var(--font-mono); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:rgb(var(--gold-soft)); margin:0 0 12px; }
-  .hjoin-title{ font-family:var(--font-display); font-weight:400; font-size:1.25rem; line-height:1.6; color:rgb(var(--ink)); margin:0 0 24px; }
-  .hjoin-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .hjoin-btn{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; padding:12px 26px;
-    border-radius:999px; cursor:pointer; border:1px solid var(--line-strong); background:rgba(20,18,14,0.04); color:var(--ink-dim);
-    transition:color .25s var(--ease-soft), border-color .25s var(--ease-soft), background .25s var(--ease-soft), transform .2s var(--ease-soft); }
-  .hjoin-btn:hover, .hjoin-btn:focus-visible{ transform:translateY(-2px); }
-  .hjoin-yes{ border-color:rgba(var(--gold),.55); color:rgb(var(--gold)); }
-  .hjoin-yes:hover, .hjoin-yes:focus-visible{ background:rgba(var(--gold),0.12); border-color:rgb(var(--gold)); }
-  .hjoin-no:hover, .hjoin-no:focus-visible{ color:rgb(var(--ink)); border-color:var(--line-strong); background:rgba(20,18,14,0.06); }
-  .hjoin-btn:focus-visible{ outline:2px solid rgb(var(--gold)); outline-offset:3px; }
-  @media(max-width:480px){ .hjoin-overlay{ padding:14px; } .hjoin-modal{ padding:24px 18px 20px; border-radius:14px; } }
-  @media (prefers-reduced-motion:reduce){ .hjoin-overlay, .hjoin-modal, .hjoin-btn{ transition-duration:.001ms !important; } }
-</style>
-<script>
-(function(){
-  'use strict';
-  if (sessionStorage.getItem('hjoinDismissed') === '1') return;
-  function ready(fn){ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', fn); } else { fn(); } }
-  ready(function(){
-    var overlay = document.getElementById('hjoinOverlay');
-    var yesBtn = document.getElementById('hjoinYes');
-    var noBtn = document.getElementById('hjoinNo');
-    if(!overlay || !yesBtn || !noBtn) return;
-    var lastFocused = document.activeElement;
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(function(){ yesBtn.focus(); }, 250);
-    function close(){
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden','true');
-      document.body.style.overflow = '';
-      sessionStorage.setItem('hjoinDismissed','1');
-      document.removeEventListener('keydown', onKeydown);
-      if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    }
-    function onKeydown(e){ if(e.key === 'Escape') close(); }
-    document.addEventListener('keydown', onKeydown);
-    yesBtn.addEventListener('click', function(){
-      sessionStorage.setItem('hjoinDismissed','1');
-      window.location.href = '/HackMe.html';
-    });
-    noBtn.addEventListener('click', close);
-    overlay.addEventListener('mousedown', function(e){ if(e.target === overlay) close(); });
-  });
-})();
-</script>
-
-<!-- ============ GITHUB DEMO ACCESS POPUP (frontend-only, no backend) ============ -->
-<div class="gdemo-overlay" id="gdemoOverlay" aria-hidden="true">
-  <div class="gdemo-modal" id="gdemoModal" role="dialog" aria-modal="true" aria-labelledby="gdemoTitle">
-    <button type="button" class="gdemo-close" id="gdemoClose" aria-label="Close">×</button>
-
-    <span class="gdemo-eyebrow">Premium Access</span>
-    <h3 id="gdemoTitle" class="gdemo-title">PREMIUM ACCESS</h3>
-    <p class="gdemo-subtitle">GitHub Access</p>
-
-    <div class="gdemo-price-row">
-      <span class="gdemo-price-label">Price</span>
-      <span class="gdemo-price-value">$500</span>
-    </div>
-
-    <div class="gdemo-payment-box">
-      <span class="gdemo-section-label">Payment Information</span>
-      <div class="gdemo-payment-grid">
-        <div><span>Name</span><b>Muhammad Aashir Abbas</b></div>
-        <div><span>Account Number</span><b>22020112632916</b></div>
-        <div><span>Bank</span><b>Meezan</b></div>
-        <div><span>Email</span><b>aashirrajpoot757@gmail.com</b></div>
-      </div>
-    </div>
-
-    <div class="gdemo-note">
-      <strong>Important Note:</strong> Payment is required before access can be granted. Once the payment is made, you’ll receive access to GitHub, where you can also download the complete source code.
-
-Please send the payment screenshot to **[aashirrajpoot757@gmail.com](mailto:aashirrajpoot757@gmail.com)**, and the source code will be provided there.
-
-    </div>
-
-    <label class="gdemo-input-label" for="gdemoCodeInput">Enter Code</label>
-    <div class="gdemo-input-row">
-      <input type="text" id="gdemoCodeInput" class="gdemo-input" placeholder="Enter access code" autocomplete="off" spellcheck="false">
-      <button type="button" class="gdemo-submit" id="gdemoSubmit">Unlock</button>
-    </div>
-
-    <p class="gdemo-message" id="gdemoMessage" role="status" aria-live="polite"></p>
-  </div>
-</div>
-
-<script src="customizer.js" defer></script>
-<script src="app.js" defer></script>
-<script src="command-center.js" defer></script>
-<script src="physics-world.js" defer></script>
-
-<!-- ============ OFFLINE FIGHTER — embedded offline game (files live at repo root, not in an offline-fighter/ folder) ============ -->
-<script src="characters.js"></script>
-<script src="stages.js"></script>
-<script src="audio.js"></script>
-<script src="controls.js"></script>
-<script src="effects.js"></script>
-<script src="ai.js"></script>
-<script src="combat.js"></script>
-<script src="ui.js"></script>
-<script src="game.js"></script>
-<script src="offline-fighter-integration.js" defer></script>
+<script src="portfolio.js" defer></script>
+<script src="theme-red.js" defer></script>
 <script type="module" src="./analytics.js"></script>
-
-<!-- ============ GITHUB DEMO ACCESS POPUP SCRIPT (frontend-only) ============ -->
-<script>
-(function () {
-  'use strict';
-
-  var DEMO_CODE = 'Aashirrajpoot121';
-
-  function ready(fn) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', fn);
-    } else {
-      fn();
-    }
-  }
-
-  ready(function () {
-    var overlay = document.getElementById('gdemoOverlay');
-    var closeBtn = document.getElementById('gdemoClose');
-    var submitBtn = document.getElementById('gdemoSubmit');
-    var input = document.getElementById('gdemoCodeInput');
-    var message = document.getElementById('gdemoMessage');
-
-    if (!overlay || !closeBtn || !submitBtn || !input || !message) {
-      return; // Popup markup missing — fail silently, don't break the site.
-    }
-
-    var lastFocused = null;
-
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.classList.remove('is-success', 'is-error');
-      if (type) message.classList.add(type);
-      message.classList.add('is-visible');
-    }
-
-    function clearMessage() {
-      message.textContent = '';
-      message.classList.remove('is-visible', 'is-success', 'is-error');
-    }
-
-    function openPopup() {
-      lastFocused = document.activeElement;
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      window.setTimeout(function () { input.focus(); }, 250);
-      document.addEventListener('keydown', onKeydown);
-    }
-
-    function closePopup() {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      input.value = '';
-      clearMessage();
-      document.removeEventListener('keydown', onKeydown);
-      if (lastFocused && typeof lastFocused.focus === 'function') {
-        lastFocused.focus();
-      }
-    }
-
-    function onKeydown(e) {
-      if (e.key === 'Escape') closePopup();
-    }
-
-    function checkCode() {
-      var value = input.value.trim();
-      if (!value) {
-        showMessage('Please enter an access code.', 'is-error');
-        return;
-      }
-      if (value === DEMO_CODE) {
-        showMessage('Access granted. Opening GitHub...', 'is-success');
-        window.setTimeout(function () {
-          var link = document.getElementById('github-demo-card');
-          var url = link ? link.getAttribute('href') : 'https://github.com/Aashir-Rajpoot';
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }, 500);
-      } else {
-        showMessage('Invalid access code. Please check your code.', 'is-error');
-      }
-    }
-
-    // Event delegation (capture phase) on the whole document: this fires
-    // reliably no matter when/where the GitHub card renders, and always
-    // wins over the anchor's default "open in new tab" navigation.
-    document.addEventListener('click', function (e) {
-      var card = e.target.closest && e.target.closest('#github-demo-card');
-      if (card) {
-        e.preventDefault();
-        e.stopPropagation();
-        openPopup();
-      }
-    }, true);
-
-    closeBtn.addEventListener('click', closePopup);
-
-    // Click outside the modal (on the dark overlay itself) closes the popup.
-    overlay.addEventListener('mousedown', function (e) {
-      if (e.target === overlay) closePopup();
-    });
-
-    submitBtn.addEventListener('click', checkCode);
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') checkCode();
-    });
-    input.addEventListener('input', clearMessage);
-  });
-})();
-</script>
-<!-- ============ OFFLINE MODE SCREEN (shown automatically when the visitor loses their internet connection) ============ -->
-<div id="offline-mode-screen" role="dialog" aria-modal="true" aria-labelledby="ofm-title">
-  <div class="ofm-panel">
-    <div class="ofm-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 18.5h.01M8.5 15.4a5 5 0 0 1 7 0M5.6 12.5a9 9 0 0 1 12.8 0M2.8 9.6a13 13 0 0 1 18.4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <h2 class="ofm-title" id="ofm-title">OFFLINE MODE</h2>
-    <p class="ofm-sub">Internet connection lost</p>
-    <div class="ofm-actions">
-      <button type="button" class="ofm-btn primary" id="ofm-btn-start">START GAME</button>
-      <button type="button" class="ofm-btn" id="ofm-btn-download"><span id="ofm-download-label">DOWNLOAD GAME</span></button>
-    </div>
-    <p class="ofm-note" id="ofm-note" role="status" aria-live="polite"></p>
-  </div>
-</div>
-
-  <div id="offline-fighter-app">
-    <div id="ofg-net-badge"></div>
-
-    <!-- MAIN MENU -->
-    <section id="ofg-screen-main" class="ofg-screen active">
-      <div class="ofg-menu-wrap">
-        <h2 class="ofg-logo">OFFLINE <span>FIGHTER</span></h2>
-        <p class="ofg-tagline">An original arcade fighting game — no internet required.</p>
-        <nav class="ofg-menu-list">
-          <button id="ofg-btn-play" class="ofg-menu-btn primary">PLAY (VS CPU)</button>
-          <button id="ofg-btn-arcade" class="ofg-menu-btn">ARCADE</button>
-          <button id="ofg-btn-localvs" class="ofg-menu-btn">LOCAL VS (2P)</button>
-          <button id="ofg-btn-training" class="ofg-menu-btn">TRAINING</button>
-          <button id="ofg-btn-controls" class="ofg-menu-btn">CONTROLS</button>
-          <button id="ofg-btn-settings" class="ofg-menu-btn">SETTINGS</button>
-          <button id="ofg-btn-close" class="ofg-menu-btn ghost">CLOSE GAME</button>
-        </nav>
-      </div>
-    </section>
-
-    <!-- CONTROLS INFO -->
-    <section id="ofg-screen-controls" class="ofg-screen">
-      <div class="ofg-panel">
-        <h2>Controls</h2>
-        <div class="ofg-controls-grid">
-          <div>
-            <h3>Keyboard — Player 1</h3>
-            <ul>
-              <li><b>A / D</b> — Move left / right</li>
-              <li><b>W</b> — Jump</li>
-              <li><b>S</b> (hold) — Crouch / crouch-block</li>
-              <li><b>J</b> — Punch <small>(hold S for heavy)</small></li>
-              <li><b>K</b> — Kick <small>(hold S for heavy)</small></li>
-              <li><b>L</b> (hold) — Block</li>
-              <li><b>U</b> — Special</li>
-              <li><b>I</b> — Ultimate <small>(meter full)</small></li>
-              <li><b>Space</b> — Dash</li>
-              <li><b>Esc</b> — Pause</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Keyboard — Player 2 (Local VS)</h3>
-            <ul>
-              <li><b>Arrow keys</b> — Move / jump / crouch</li>
-              <li><b>Numpad 1</b> — Punch</li>
-              <li><b>Numpad 2</b> — Kick</li>
-              <li><b>Numpad 3</b> — Block</li>
-              <li><b>Numpad 4</b> — Special</li>
-              <li><b>Numpad 5</b> — Ultimate</li>
-              <li><b>Numpad 0</b> — Dash</li>
-            </ul>
-            <h3>Touch (mobile)</h3>
-            <p>On-screen d-pad on the left, action buttons on the right. Landscape is recommended.</p>
-          </div>
-        </div>
-        <button id="ofg-controlsinfo-back" class="ofg-menu-btn">BACK</button>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="ofg-screen-settings" class="ofg-screen">
-      <div class="ofg-panel">
-        <h2>Settings</h2>
-        <label class="ofg-setting-row">
-          <span>Mute audio</span>
-          <input type="checkbox" id="ofg-mute" />
-        </label>
-        <label class="ofg-setting-row">
-          <span>Volume</span>
-          <input type="range" id="ofg-volume" min="0" max="100" value="70" />
-        </label>
-        <label class="ofg-setting-row">
-          <span>CPU difficulty</span>
-          <select id="ofg-diff-select">
-            <option>Easy</option>
-            <option selected>Normal</option>
-            <option>Hard</option>
-            <option>Expert</option>
-          </select>
-        </label>
-        <button id="ofg-settings-back" class="ofg-menu-btn">BACK</button>
-      </div>
-    </section>
-
-    <!-- CHARACTER SELECT -->
-    <section id="ofg-screen-select" class="ofg-screen">
-      <div class="ofg-panel wide">
-        <h2>Choose Your Fighter</h2>
-        <div class="ofg-select-layout">
-          <div id="ofg-char-grid" class="ofg-char-grid"></div>
-          <div id="ofg-char-detail" class="ofg-char-detail"></div>
-        </div>
-        <div class="ofg-row-buttons">
-          <button id="ofg-select-back" class="ofg-menu-btn">BACK</button>
-          <button id="ofg-select-confirm" class="ofg-menu-btn primary" disabled>CONFIRM</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE SELECT -->
-    <section id="ofg-screen-stage" class="ofg-screen">
-      <div class="ofg-panel wide">
-        <h2>Choose Your Stage</h2>
-        <div id="ofg-stage-grid" class="ofg-stage-grid"></div>
-        <div class="ofg-row-buttons">
-          <button id="ofg-stage-back" class="ofg-menu-btn">BACK</button>
-          <button id="ofg-stage-confirm" class="ofg-menu-btn primary">FIGHT!</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FIGHT SCREEN -->
-    <section id="ofg-screen-fight" class="ofg-screen">
-      <div id="ofg-canvas-wrap">
-        <canvas id="ofg-canvas"></canvas>
-        <div id="ofg-banner"></div>
-        <div id="ofg-combo-text"></div>
-        <button id="ofg-mobile-pause" aria-label="Pause">II</button>
-      </div>
-      <div id="ofg-touchpad-wrap"></div>
-    </section>
-
-    <!-- PAUSE -->
-    <section id="ofg-screen-pause" class="ofg-screen">
-      <div class="ofg-panel">
-        <h2>PAUSED</h2>
-        <nav class="ofg-menu-list">
-          <button id="ofg-pause-resume" class="ofg-menu-btn primary">RESUME</button>
-          <button id="ofg-pause-restart" class="ofg-menu-btn">RESTART ROUND</button>
-          <button id="ofg-pause-controls" class="ofg-menu-btn">CONTROLS</button>
-          <button id="ofg-pause-menu" class="ofg-menu-btn ghost">MAIN MENU</button>
-        </nav>
-      </div>
-    </section>
-
-    <!-- VICTORY / DEFEAT -->
-    <section id="ofg-screen-result" class="ofg-screen">
-      <div class="ofg-panel">
-        <h2 id="ofg-result-title">VICTORY</h2>
-        <p id="ofg-result-sub"></p>
-        <div id="ofg-result-stats" class="ofg-result-stats"></div>
-        <nav class="ofg-menu-list">
-          <button id="ofg-result-rematch" class="ofg-menu-btn primary">REMATCH</button>
-          <button id="ofg-result-select" class="ofg-menu-btn">CHARACTER SELECT</button>
-          <button id="ofg-result-menu" class="ofg-menu-btn ghost">MAIN MENU</button>
-        </nav>
-      </div>
-    </section>
-
-  </div>
-
-<!-- ============ SOCIAL FOLLOW REMINDER (client-side only, honest confirmation) ============ -->
-<div class="sfr-overlay" id="sfrOverlay" aria-hidden="true">
-  <div class="sfr-modal" id="sfrModal" role="dialog" aria-modal="true" aria-labelledby="sfrTitle">
-    <p class="sfr-eyebrow">Stay Connected</p>
-    <h3 id="sfrTitle" class="sfr-title">Stay Connected</h3>
-    <p class="sfr-body" id="sfrBody"></p>
-    <div class="sfr-actions">
-      <button type="button" class="sfr-btn sfr-primary" id="sfrFollowed">FOLLOWED ✓</button>
-      <button type="button" class="sfr-btn sfr-ghost" id="sfrNotYet">NOT YET</button>
-    </div>
-  </div>
-</div>
-<style>
-  .sfr-overlay{ position:fixed; inset:0; z-index:10000; display:flex; align-items:flex-end; justify-content:flex-end; padding:24px;
-    background:transparent; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .4s var(--ease-soft), visibility 0s linear .4s; }
-  .sfr-overlay.is-open{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .4s var(--ease-soft), visibility 0s linear 0s; }
-  .sfr-modal{ position:relative; width:100%; max-width:360px; padding:22px 22px 20px; border-radius:16px;
-    border:1px solid rgba(var(--gold),0.28); background:linear-gradient(180deg, rgba(255,255,255,0.97), rgba(250,248,244,0.98));
-    box-shadow:0 24px 60px -18px rgba(20,18,14,0.2), 0 0 0 1px rgba(20,18,14,0.05) inset, 0 0 40px -10px rgba(var(--gold),0.14);
-    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-    transform:translateY(16px) scale(.97); opacity:0; transition:transform .45s var(--ease), opacity .45s var(--ease-soft); }
-  .sfr-overlay.is-open .sfr-modal{ transform:translateY(0) scale(1); opacity:1; }
-  .sfr-eyebrow{ font-family:var(--font-mono); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:rgb(var(--gold-soft)); margin:0 0 8px; }
-  .sfr-title{ display:none; }
-  .sfr-body{ font-family:var(--font-body); font-size:.9rem; line-height:1.6; color:var(--ink-dim); margin:0 0 18px; }
-  .sfr-actions{ display:flex; gap:10px; flex-wrap:wrap; }
-  .sfr-btn{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; padding:10px 16px;
-    border-radius:999px; cursor:pointer; border:1px solid var(--line-strong); background:rgba(20,18,14,0.04); color:var(--ink-dim);
-    transition:color .25s var(--ease-soft), border-color .25s var(--ease-soft), background .25s var(--ease-soft), transform .2s var(--ease-soft); }
-  .sfr-btn:hover, .sfr-btn:focus-visible{ transform:translateY(-2px); }
-  .sfr-primary{ border-color:rgba(var(--gold),.55); color:rgb(var(--gold)); }
-  .sfr-primary:hover, .sfr-primary:focus-visible{ background:rgba(var(--gold),0.12); border-color:rgb(var(--gold)); }
-  .sfr-ghost:hover, .sfr-ghost:focus-visible{ color:rgb(var(--ink)); background:rgba(20,18,14,0.06); }
-  .sfr-btn:focus-visible{ outline:2px solid rgb(var(--gold)); outline-offset:3px; }
-  @media(max-width:480px){ .sfr-overlay{ padding:14px; align-items:flex-end; justify-content:center; } .sfr-modal{ max-width:100%; padding:20px 18px 18px; } }
-  @media (prefers-reduced-motion:reduce){ .sfr-overlay, .sfr-modal, .sfr-btn{ transition-duration:.001ms !important; } }
-</style>
-<script>
-(function(){
-  'use strict';
-  var mem = {};
-  function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return Object.prototype.hasOwnProperty.call(mem,k) ? mem[k] : null; } }
-  function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k] = v; } }
-  function safeRemove(k){ try{ localStorage.removeItem(k); }catch(e){ delete mem[k]; } }
-
-  function getFollowStatus(){
-    var raw = safeGet('socialFollowStatus'), obj = {};
-    try{ obj = raw ? JSON.parse(raw) : {}; if(!obj || typeof obj !== 'object') obj = {}; }catch(e){ obj = {}; }
-    return obj;
-  }
-  function isFollowed(p){ return !!getFollowStatus()[p]; }
-  function setFollowed(p){ var o = getFollowStatus(); o[p] = true; safeSet('socialFollowStatus', JSON.stringify(o)); }
-
-  function getPending(){
-    var raw = safeGet('socialPendingReminder');
-    try{ var p = raw ? JSON.parse(raw) : null; return (p && p.platform) ? p : null; }catch(e){ return null; }
-  }
-  function setPending(p){ safeSet('socialPendingReminder', JSON.stringify({ platform:p, shown:false, ts:Date.now() })); }
-  function clearPending(){ safeRemove('socialPendingReminder'); }
-  function markPendingShown(){ var p = getPending(); if(p){ p.shown = true; safeSet('socialPendingReminder', JSON.stringify(p)); } }
-
-  var PLATFORM_META = {
-    facebook:{ name:'Facebook', verb:'following my Facebook profile' },
-    instagram:{ name:'Instagram', verb:'following my Instagram' },
-    linkedin:{ name:'LinkedIn', verb:'connecting with me on LinkedIn' },
-    youtube:{ name:'YouTube', verb:'subscribing to my YouTube channel' },
-    github:{ name:'GitHub', verb:'following/exploring my GitHub' },
-    fiverr:{ name:'Fiverr', verb:'checking out my Fiverr services' },
-    upwork:{ name:'Upwork', verb:'connecting with me on Upwork' },
-    threads:{ name:'Threads', verb:'following my Threads' },
-    portfolio:{ name:'Portfolio', verb:'exploring my portfolio' }
-  };
-
-  function platformFromHref(href){
-    try{
-      var h = new URL(href, window.location.href).hostname.replace(/^www\./,'');
-      if(h.indexOf('facebook.com') > -1) return 'facebook';
-      if(h.indexOf('linkedin.com') > -1) return 'linkedin';
-      if(h.indexOf('instagram.com') > -1) return 'instagram';
-      if(h.indexOf('youtube.com') > -1) return 'youtube';
-      if(h.indexOf('threads.com') > -1 || h.indexOf('threads.net') > -1) return 'threads';
-      if(h.indexOf('github.com') > -1) return 'github';
-      if(h.indexOf('fiverr.com') > -1) return 'fiverr';
-      if(h.indexOf('upwork.com') > -1) return 'upwork';
-      if(h.indexOf('workers.dev') > -1) return 'portfolio';
-    }catch(e){}
-    return null;
-  }
-
-  function ready(fn){ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', fn); } else { fn(); } }
-
-  ready(function(){
-    var overlay = document.getElementById('sfrOverlay');
-    var body = document.getElementById('sfrBody');
-    var followedBtn = document.getElementById('sfrFollowed');
-    var notYetBtn = document.getElementById('sfrNotYet');
-    if(!overlay || !body || !followedBtn || !notYetBtn) return; // fail silently, never break the portfolio
-
-    var activePlatform = null;
-
-    function closeReminder(){
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden','true');
-      activePlatform = null;
-    }
-    function showReminder(platform){
-      var meta = PLATFORM_META[platform];
-      if(!meta) return;
-      activePlatform = platform;
-      body.textContent = 'You visited my ' + meta.name + '. If you found my work useful, consider ' + meta.verb + '.';
-      overlay.classList.add('is-open');
-      overlay.setAttribute('aria-hidden','false');
-      markPendingShown();
-      setTimeout(function(){ followedBtn.focus(); }, 200);
-    }
-    function maybeShowReminder(){
-      if(overlay.classList.contains('is-open')) return; // never stack popups
-      var p = getPending();
-      if(!p) return;
-      if(isFollowed(p.platform)){ clearPending(); return; }
-      if(p.shown) return; // already shown for this click — avoid repeated popping
-      showReminder(p.platform);
-    }
-
-    // Reuse existing social links as-is — only observe clicks, never alter href/navigation.
-    document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('a[href]');
-      if(!a) return;
-      var platform = platformFromHref(a.getAttribute('href'));
-      if(!platform || isFollowed(platform)) return;
-      setPending(platform);
-    }, true);
-
-    followedBtn.addEventListener('click', function(){
-      if(activePlatform) setFollowed(activePlatform);
-      clearPending();
-      closeReminder();
-    });
-    notYetBtn.addEventListener('click', function(){
-      closeReminder(); // reminder can resurface on the visitor's next visit/click to this platform
-    });
-    overlay.addEventListener('mousedown', function(e){ if(e.target === overlay) closeReminder(); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeReminder(); });
-
-    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') maybeShowReminder(); });
-    window.addEventListener('pageshow', function(){ maybeShowReminder(); });
-    window.addEventListener('focus', function(){ maybeShowReminder(); });
-    maybeShowReminder();
-  });
-})();
-</script>
-
 </body>
 </html>
