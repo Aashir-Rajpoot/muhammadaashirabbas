@@ -1,4 +1,4 @@
-const CACHE = 'aashir-x-v8';
+const CACHE = 'aashir-x-v10';
 const SHELL = [
   './',
   './aboutus',
@@ -6,6 +6,13 @@ const SHELL = [
   './aboutus.html',
   './style.css',
   './app.js',
+  // --- new cinematic homepage + the original homepage (now classic.html) ---
+  './portfolio.css',
+  './portfolio.js',
+  './theme-red.css',
+  './theme-red.js',
+  './aashir-cutout.webp',
+  './classic.html',
   './manifest.json',
   './aashir-profile.jpeg',
   './story-01.jpeg',
