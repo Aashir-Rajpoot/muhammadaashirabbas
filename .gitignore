@@ -10,3 +10,27 @@ service-account.json
 node_modules/
 .DS_Store
 Thumbs.db
+
+# --- added by security audit ---
+# Cloudflare / Wrangler local secrets and state
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Firebase CLI state and service-account keys (admin keys must NEVER be committed)
+.firebase/
+.firebaserc.local
+firebase-debug.log
+*-firebase-adminsdk-*.json
+serviceAccountKey*.json
+# Other key / credential material
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+# Local backups / dumps
+*.bak
+*.sql
+*.sqlite
