@@ -1,4 +1,6 @@
-const CACHE = 'aashir-x-v10';
+// SECURITY: bumped v10 -> v11 so returning visitors drop cached copies of app.js / admin.html that
+// predate the XSS fixes (this worker is cache-first, so unchanged cache names keep serving old code).
+const CACHE = 'aashir-x-v11';
 const SHELL = [
   './',
   './aboutus',
@@ -64,6 +66,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // SECURITY: never serve the admin dashboard cache-first - a fix to admin.html must reach the admin immediately.
+  if (/^\/admin(\.html)?$/.test(url.pathname)) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).then((res) => {
