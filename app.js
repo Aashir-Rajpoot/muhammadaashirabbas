@@ -1015,6 +1015,8 @@ const OSEngine = {
   initTerminal() {
     const out = $('#os-term-out'), input = $('#os-term-input');
     if (!out || !input) return;
+    // SECURITY: visitor-typed text must be escaped before it goes through innerHTML.
+    const escTerm = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const print = (html) => { const p = document.createElement('div'); p.innerHTML = html; out.appendChild(p); out.scrollTop = out.scrollHeight; };
     print('<span class="accent">AASHIR OS Terminal</span> — type "help" to see available commands.');
     const commands = {
@@ -1030,9 +1032,9 @@ const OSEngine = {
       const raw = input.value.trim();
       input.value = '';
       if (!raw) return;
-      print('<span class="accent">aashir@os:~$</span> ' + raw);
+      print('<span class="accent">aashir@os:~$</span> ' + escTerm(raw));
       const fn = commands[raw.toLowerCase()];
-      const result = fn ? fn() : 'command not found: ' + raw + ' — type "help"';
+      const result = fn ? fn() : 'command not found: ' + escTerm(raw) + ' — type "help"';
       if (result) print(result.replace(/\n/g, '<br>'));
     });
   },
