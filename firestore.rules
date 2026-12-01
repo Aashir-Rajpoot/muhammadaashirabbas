@@ -1,8 +1,25 @@
 rules_version = '2';
 
-// Paste this into Firebase Console → Firestore Database → Rules.
-// Replace ADMIN_UID below with your admin account's UID
-// (Console → Authentication → Users → copy "User UID").
+// Paste this into Firebase Console -> Firestore Database -> Rules.
+//
+// SECURITY HARDENING (audit finding F2 - see security/audit-report.md).
+// This version is PROPOSED and has NOT been run in the Firebase emulator.
+// Before publishing: test it in Rules Playground (and then watch the live
+// dashboard for a day). analytics.js swallows write errors, so a rule that is
+// too strict fails silently - the site keeps working but stats stop counting.
+//
+// What changed versus the previous file:
+//  - counters may only go up by exactly 1 per write (previously any value was
+//    accepted, so anyone could zero or inflate the stats);
+//  - lastUpdated / firstSeen / lastSeen must be the server time;
+//  - devices / browsers / os maps may only contain the values analytics.js can
+//    produce, and pages / referrers maps are size-capped;
+//  - doc ids are format-checked (date, visitor id) and visitors/{id} can no
+//    longer be created with arbitrary payloads.
+// What rules CANNOT do: validate the free-form key names inside pages/referrers.
+// That is why admin.html now escapes every key before rendering it.
+// Rules also cannot stop someone replaying "+1" writes in a loop; Firebase
+// App Check is the control for that (see security/cloudflare-configuration.md).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -11,36 +28,109 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == "TfEGfeTEyJZn1wiU4gaDOwby8sr1";
     }
 
-    // Aggregated per-day analytics. Public can only increment counters,
-    // never read, delete, or overwrite existing values downward.
-    match /dailyStats/{date} {
-      allow read: if isAdmin();
-      allow delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(
-        ['date','views','uniqueViews','pages','devices','browsers','os','referrers','lastUpdated']);
-      allow update: if isAdmin() ||
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(
-          ['views','uniqueViews','pages','devices','browsers','os','referrers','lastUpdated']));
+    // Fields touched by this write (only meaningful on update).
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+    // Counter must equal old value + 1 (a missing old value counts as 0).
+    function plusOne(field) {
+      return request.resource.data[field] == resource.data.get(field, 0) + 1;
+    }
+    // Counter is either untouched by this write, or incremented by exactly 1.
+    function optPlusOne(field) {
+      return !(field in changed()) || plusOne(field);
+    }
+    // Counter is either absent from a new doc, or exactly 1.
+    function optOne(field) {
+      return !(field in request.resource.data) || request.resource.data[field] == 1;
     }
 
-    // All-time aggregated totals. Same write-only pattern for the public.
+    // Closed vocabularies produced by detectDevice / detectBrowser / detectOS in analytics.js.
+    function devicesOk(m)  { return m is map && m.keys().hasOnly(['mobile','tablet','desktop']); }
+    function browsersOk(m) { return m is map && m.keys().hasOnly(['Edge','Opera','Chrome','Firefox','Safari','Other']); }
+    function osOk(m)       { return m is map && m.keys().hasOnly(['Windows','macOS','Android','iOS','Linux','Other']); }
+    function freeMapOk(m, cap) { return m is map && m.size() <= cap; }
+
+    function statMapsOk(d, cap) {
+      return (!('devices'   in d) || devicesOk(d.devices))
+          && (!('browsers'  in d) || browsersOk(d.browsers))
+          && (!('os'        in d) || osOk(d.os))
+          && (!('pages'     in d) || freeMapOk(d.pages, cap))
+          && (!('referrers' in d) || freeMapOk(d.referrers, cap));
+    }
+
+    // Aggregated per-day analytics. Public can only add +1 to counters;
+    // never read, delete, or overwrite existing values.
+    match /dailyStats/{date} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() || (
+        date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(
+          ['date','views','uniqueViews','pages','devices','browsers','os','referrers','lastUpdated'])
+        && request.resource.data.date == date
+        && request.resource.data.views == 1
+        && optOne('uniqueViews')
+        && request.resource.data.lastUpdated == request.time
+        && statMapsOk(request.resource.data, 100)
+      );
+      allow update: if isAdmin() || (
+        changed().hasOnly(
+          ['views','uniqueViews','pages','devices','browsers','os','referrers','lastUpdated'])
+        && plusOne('views')
+        && optPlusOne('uniqueViews')
+        && request.resource.data.lastUpdated == request.time
+        && statMapsOk(request.resource.data, 100)
+      );
+    }
+
+    // All-time aggregated totals. Same write-only (+1) pattern for the public.
     match /stats/totals {
-      allow read: if isAdmin();
-      allow delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(
-        ['totalViews','uniqueVisitors','newVisitors','returningVisitors','pages','devices','browsers','os','referrers','lastUpdated']);
-      allow update: if isAdmin() ||
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(
-          ['totalViews','uniqueVisitors','newVisitors','returningVisitors','pages','devices','browsers','os','referrers','lastUpdated']));
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(
+          ['totalViews','uniqueVisitors','newVisitors','returningVisitors','pages','devices','browsers','os','referrers','lastUpdated'])
+        && request.resource.data.totalViews == 1
+        && optOne('uniqueVisitors')
+        && optOne('newVisitors')
+        && optOne('returningVisitors')
+        && request.resource.data.lastUpdated == request.time
+        && statMapsOk(request.resource.data, 500)
+      );
+      allow update: if isAdmin() || (
+        changed().hasOnly(
+          ['totalViews','uniqueVisitors','newVisitors','returningVisitors','pages','devices','browsers','os','referrers','lastUpdated'])
+        && plusOne('totalViews')
+        && optPlusOne('uniqueVisitors')
+        && optPlusOne('newVisitors')
+        && optPlusOne('returningVisitors')
+        && request.resource.data.lastUpdated == request.time
+        && statMapsOk(request.resource.data, 500)
+      );
     }
 
     // One doc per anonymous visitor ID (no PII). Public may only write
     // their own doc's allowed fields; nobody but admin can read the list.
     match /visitors/{visitorId} {
-      allow read: if isAdmin();
-      allow delete: if isAdmin();
-      allow create, update: if request.resource.data.keys().hasOnly(
-        ['firstSeen','lastSeen','visitCount','device','browser','os']);
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() || (
+        visitorId.matches('^[A-Za-z0-9-]{8,64}$')
+        && request.resource.data.keys().hasOnly(
+          ['firstSeen','lastSeen','visitCount','device','browser','os'])
+        && request.resource.data.visitCount == 1
+        && request.resource.data.lastSeen == request.time
+        && (!('firstSeen' in request.resource.data) || request.resource.data.firstSeen == request.time)
+        && request.resource.data.device  in ['mobile','tablet','desktop']
+        && request.resource.data.browser in ['Edge','Opera','Chrome','Firefox','Safari','Other']
+        && request.resource.data.os      in ['Windows','macOS','Android','iOS','Linux','Other']
+      );
+      allow update: if isAdmin() || (
+        changed().hasOnly(['lastSeen','visitCount','device','browser','os'])
+        && plusOne('visitCount')
+        && request.resource.data.lastSeen == request.time
+        && request.resource.data.device  in ['mobile','tablet','desktop']
+        && request.resource.data.browser in ['Edge','Opera','Chrome','Firefox','Safari','Other']
+        && request.resource.data.os      in ['Windows','macOS','Android','iOS','Linux','Other']
+      );
     }
 
     // Deny everything else by default.
