@@ -7,10 +7,24 @@
 <link rel="stylesheet" href="./ludo.css">
 </head>
 <body>
-<header><h1>🎲 Ludo Friends</h1><span id="who"></span><button id="logout" hidden>Logout</button></header>
+<header><h1>🎲 Ludo Friends</h1><span id="who"></span><button id="home" class="ghost" hidden>Home</button><button id="logout" class="ghost" hidden>Logout</button></header>
 
 <main>
-<section id="auth">
+<section id="menu">
+  <h2>Play</h2>
+  <div class="row" id="count">
+    <button data-n="2" class="sel">2 Players</button><button data-n="3">3 Players</button><button data-n="4">4 Players</button>
+  </div>
+  <label id="teamWrap" hidden><input type="checkbox" id="teams"> 2v2 teams (opposite colours are partners)</label>
+  <div class="row">
+    <button id="pLocal">👥 This device</button>
+    <button id="pCpu">🤖 vs Computer</button>
+  </div>
+  <button id="pOnline" class="full">🌐 Online with friends (login)</button>
+</section>
+
+<section id="auth" hidden>
+  <h2>Login for online play</h2>
   <input id="email" type="email" placeholder="Email">
   <input id="username" placeholder="Username (sign up only)">
   <input id="password" type="password" placeholder="Password (min 6)">
@@ -22,20 +36,24 @@
   <p id="msg"></p>
 </section>
 
-<section id="lobby" hidden>
+<section id="online" hidden>
   <p>Coins: <b id="coins">0</b></p>
+  <h3>Friends</h3>
+  <div class="row"><input id="fname" placeholder="Friend's username"><button id="fadd">Add</button></div>
+  <div id="flist"></div>
+  <h3>New match</h3>
   <div class="row">
-    <button id="create">Create private room</button>
-    <input id="code" placeholder="Room code" maxlength="5">
-    <button id="join">Join</button>
+    <select id="osize"><option value="2">1v1</option><option value="3">1v1v1</option><option value="4">1v1v1v1</option><option value="42">2v2 (players 1&amp;3 partners)</option></select>
+    <button id="ocreate">Create</button>
   </div>
+  <p class="hint">Create a match once, then tap "Invite" next to a friend. No room codes.</p>
+  <h3>Matches &amp; invites</h3>
+  <div id="mlist"></div>
 </section>
 
-<section id="room" hidden>
-  <h2>Room <span id="rcode"></span></h2>
-  <p id="players"></p>
-  <button id="start" hidden>Start match</button>
-  <svg id="board" viewBox="0 0 500 500" hidden></svg>
+<section id="game" hidden>
+  <div id="players"></div>
+  <svg id="board" viewBox="0 0 15 15"></svg>
   <div class="row"><button id="roll" hidden>Roll dice</button><b id="dice"></b></div>
   <p id="status"></p>
 </section>
