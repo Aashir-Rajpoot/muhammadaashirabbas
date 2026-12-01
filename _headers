@@ -1,0 +1,24 @@
+# Cloudflare response headers for static assets.
+#
+# IMPORTANT - READ `cloudflare-configuration.md` section 1 first:
+#  * This file is honoured ONLY when the site is served by Cloudflare Workers
+#    static assets or Cloudflare Pages (your canonical URLs are *.workers.dev,
+#    which suggests this is your case).
+#  * GitHub Pages ignores this file completely. If the live site is really on
+#    GitHub Pages, delete this file and use Cloudflare Transform Rules instead
+#    (same values, see the guide).
+#
+# CSP is Report-Only on purpose: the page loads an ad-network script whose
+# follow-on domains are not known in advance. Enforce only after the browser
+# console shows no violations for legitimate use (guide, section 3).
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), serial=(), bluetooth=(), interest-cohort=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://n6wxm.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.open-meteo.com https://api.bigdatacloud.net https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://n6wxm.com; frame-src https://www.googletagmanager.com https://aashir-portfolio-analytics.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
