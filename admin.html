@@ -189,15 +189,17 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 let chartsLoaded = false;
+// SECURITY: this page holds the admin session, so Chart.js is self-hosted (same version, 4.4.4)
+// and pinned with Subresource Integrity instead of being pulled from three third-party CDNs.
 const CHART_JS_SOURCES = [
-  "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js",
-  "https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js",
-  "https://unpkg.com/chart.js@4.4.4/dist/chart.umd.min.js"
+  "./vendor/chart.umd.js"
 ];
+const CHART_JS_INTEGRITY = "sha384-hAJ45fzetBP2IfCoEczAXX5gx1FPmhv9CEq9poVR+t+M0RAZKkxTfZ7M/2Cj9dHP";
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const s = document.createElement("script");
     s.src = src;
+    if (src === CHART_JS_SOURCES[0]) { s.integrity = CHART_JS_INTEGRITY; }
     s.onload = resolve;
     // A <script> onerror handler receives a plain DOM Event, not an Error —
     // it has no .message property. Wrap it in a real Error so callers get a
@@ -221,16 +223,19 @@ async function loadChartJs() {
   throw lastErr || new Error("Chart.js failed to load from all CDN sources");
 }
 
-function fmt(n) { return (n || 0).toLocaleString(); }
+// SECURITY: values/keys below come from Firestore docs that the public site can write to,
+// so never trust them as HTML. fmt() forces a number; esc() escapes text before innerHTML.
+function fmt(n) { const x = Number(n); return (Number.isFinite(x) ? x : 0).toLocaleString(); }
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 function renderBars(containerId, map, topN = 8) {
   const el = document.getElementById(containerId);
-  const entries = Object.entries(map || {}).sort((a, b) => b[1] - a[1]).slice(0, topN);
+  const entries = Object.entries(map || {}).map(([k, v]) => [k, Number(v) || 0]).sort((a, b) => b[1] - a[1]).slice(0, topN);
   const max = entries.length ? entries[0][1] : 1;
   if (!entries.length) { el.innerHTML = '<p style="color:var(--muted);font-size:.85rem">No data yet.</p>'; return; }
   el.innerHTML = entries.map(([k, v]) => `
     <div class="barrow">
-      <span class="lbl" title="${k}">${k}</span>
+      <span class="lbl" title="${esc(k)}">${esc(k)}</span>
       <div class="track"><div class="fill" style="width:${(v / max * 100).toFixed(0)}%"></div></div>
       <span>${fmt(v)}</span>
     </div>`).join("");
