@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Gaming Zone – Tekken 3 | Aashir Rajpoot</title>
-  <meta name="description" content="Gaming Zone — play your own copy of Tekken 3 in the browser with a PlayStation emulator, right inside Aashir Rajpoot’s portfolio.">
+  <title>Gaming Zone – All Games | Aashir Rajpoot</title>
+  <meta name="description" content="Gaming Zone — play all of Aashir Rajpoot's browser games in one place: Steel Arena 3D, Sniper Challenge, Street Racing and Offline Fighter.">
   <meta name="theme-color" content="#0a0a0b">
   <link rel="icon" href="./aashir-profile.jpeg">
 
@@ -97,218 +97,56 @@
     .gz-mobile .gz-btn{margin-top:18px}
 
     /* ---------- hero ---------- */
-    .gz-hero{position:relative;z-index:2;padding:clamp(34px,6vw,76px) 0 clamp(26px,4vw,48px)}
-    .gz-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,70px);align-items:center}
+    .gz-hero{position:relative;z-index:2;padding:clamp(34px,6vw,72px) 0 clamp(14px,3vw,28px);text-align:center}
     .gz-eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
-    .gz-title{font-family:var(--font-head);font-weight:900;text-transform:uppercase;color:var(--text);
-      font-size:clamp(46px,9vw,124px);line-height:.9;letter-spacing:-.025em;text-shadow:0 0 28px rgba(255,255,255,.14)}
+    .gz-title{font-family:var(--font-head);font-weight:900;text-transform:uppercase;color:var(--text);font-size:clamp(46px,9vw,112px);line-height:.92;letter-spacing:-.025em;text-shadow:0 0 28px rgba(255,255,255,.14)}
     .gz-title span{color:var(--red);text-shadow:0 0 36px rgba(229,22,30,.45)}
-    .gz-underline{display:block;width:56px;height:3px;border-radius:3px;background:var(--red);box-shadow:0 0 16px var(--red);margin:22px 0}
-    .gz-lead{max-width:540px;font-size:16px;color:var(--text-2)}
-    .gz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
-    .gz-chip{padding:7px 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
-    .gz-cta{display:flex;flex-wrap:wrap;gap:12px}
-    .gz-art{position:relative;border-radius:28px;border:1px solid var(--line);overflow:hidden;background:#0c0809;
-      box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(229,22,30,.12);aspect-ratio:4/3}
-    .gz-art svg{display:block;width:100%;height:100%}
-
-    /* ---------- stage ---------- */
+    .gz-underline{display:block;width:56px;height:3px;border-radius:3px;background:var(--red);box-shadow:0 0 16px var(--red);margin:22px auto}
+    .gz-lead{max-width:560px;margin:0 auto;font-size:16px}
     .gz-section{position:relative;z-index:2;padding:clamp(24px,4vw,44px) 0}
-    .gz-panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    .gz-stage{padding:clamp(12px,2vw,22px)}
-    .gz-stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 4px 16px}
-    .gz-stage-head h2{font-family:var(--font-head);font-weight:900;font-size:clamp(18px,2.4vw,26px);text-transform:uppercase;color:var(--text);letter-spacing:-.01em}
-    .gz-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3)}
-    .gz-live i{width:8px;height:8px;border-radius:50%;background:#5a5a60}
-    body.gz-playing .gz-live{color:#fff}
-    body.gz-playing .gz-live i{background:var(--red);box-shadow:0 0 12px var(--red)}
 
-    .gz-screen-wrap{
-      position:relative;margin-inline:auto;background:#000;border-radius:16px;overflow:hidden;
-      width:min(100%,calc(78vh * 4 / 3));aspect-ratio:4/3;
-      border:1px solid rgba(229,22,30,.35);box-shadow:0 0 0 6px rgba(255,255,255,.02),0 26px 70px rgba(0,0,0,.6),0 0 50px rgba(229,22,30,.14);
-    }
-    #game{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:#000}
-    #game>*{max-width:100%}
-    .gz-poster{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:center;
-      background:#0a0708;transition:opacity .5s var(--ease),visibility .5s}
-    .gz-poster svg{position:absolute;inset:0;width:100%;height:100%}
-    .gz-poster::after{content:"";position:absolute;inset:0;pointer-events:none;
-      background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),
-                 linear-gradient(180deg,transparent 45%,rgba(0,0,0,.82) 100%)}
-    .gz-poster-ui{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px clamp(18px,4vw,40px);text-align:center}
-    .gz-poster-ui p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
-    .gz-pulse{animation:gzPulse 2.4s ease-in-out infinite}
-    @keyframes gzPulse{0%,100%{box-shadow:0 8px 28px var(--glow-red)}50%{box-shadow:0 8px 44px rgba(255,42,42,.65)}}
-    body.gz-playing .gz-poster{opacity:0;visibility:hidden;pointer-events:none}
-    .gz-overlay{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;
-      background:rgba(5,4,5,.86);text-align:center;padding:24px}
-    .gz-overlay.is-on{display:flex}
-    .gz-spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--red);animation:gzSpin .9s linear infinite}
-    @keyframes gzSpin{to{transform:rotate(360deg)}}
-    .gz-overlay strong{font-family:var(--font-head);font-weight:900;text-transform:uppercase;color:var(--text);font-size:18px;letter-spacing:.02em}
-    .gz-overlay p{max-width:460px;font-size:14px}
-    .gz-dragging .gz-screen-wrap{border-color:var(--red);box-shadow:0 0 0 3px var(--glow-red),0 26px 70px rgba(0,0,0,.6)}
-
-    /* fullscreen */
-    .gz-screen-wrap:fullscreen,.gz-screen-wrap:-webkit-full-screen{width:100vw;height:100vh;max-width:none;border:0;border-radius:0;aspect-ratio:auto;background:#000}
-    .gz-screen-wrap.gz-pseudo-fs{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;height:100dvh;max-width:none;border:0;border-radius:0;aspect-ratio:auto}
-    .gz-fs-exit{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:10;display:none;height:38px;padding:0 16px;border-radius:var(--r-pill);
-      border:1px solid rgba(255,255,255,.3);background:rgba(10,10,11,.7);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
-    .gz-screen-wrap.gz-pseudo-fs .gz-fs-exit{display:block}
-    body.gz-pseudo-lock{overflow:hidden}
-
-    .gz-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px 4px 6px}
-    .gz-status{min-height:22px;text-align:center;font-size:13px;color:var(--text-3);padding:8px 8px 0}
-    .gz-status.is-error{color:#ff8a8f}
-    .gz-status.is-ok{color:#9fe3b0}
-
-    /* ---------- cards / grids ---------- */
-    .gz-sec-head{margin-bottom:22px}
-    .gz-sec-head h2{font-family:var(--font-head);font-weight:900;text-transform:uppercase;color:var(--text);font-size:clamp(26px,3.6vw,44px);line-height:1;letter-spacing:-.02em}
-    .gz-sec-head h2 .d{color:var(--red)}
-    .gz-sec-head p{margin-top:10px;max-width:640px}
-    .gz-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-    .gz-card{padding:clamp(18px,2.4vw,28px)}
-    .gz-card h3{font-family:var(--font-head);font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.06em;color:var(--text);margin-bottom:14px}
-
-    .gz-files{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .gz-file{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px dashed rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.02);transition:border-color .25s,background .25s}
-    .gz-file:hover,.gz-file:focus-within{border-color:var(--red);background:rgba(229,22,30,.05)}
-    .gz-file label{font-family:var(--font-head);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
-    .gz-file small{color:var(--text-3);font-size:12px}
-    .gz-file input[type=file]{font-size:12.5px;color:var(--text-2);max-width:100%}
-    .gz-file input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:#17171a;color:var(--silver);font-weight:600;cursor:pointer}
-    .gz-file input[type=file]::file-selector-button:hover{border-color:var(--line-red)}
-    .gz-file .gz-picked{font-size:12px;color:#9fe3b0;word-break:break-all}
-    .gz-privacy{margin-top:14px;font-size:12.5px;color:var(--text-3)}
-    .gz-privacy b{color:var(--silver)}
-
-    table.gz-keys{width:100%;border-collapse:collapse;font-size:14px}
-    .gz-keys th,.gz-keys td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
-    .gz-keys th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);font-weight:700}
-    .gz-keys tr:last-child td{border-bottom:0}
-    .gz-keys td:first-child{color:var(--text)}
-    kbd{display:inline-block;min-width:30px;padding:3px 9px;margin:1px 2px 1px 0;border-radius:8px;border:1px solid rgba(255,255,255,.22);border-bottom-width:3px;background:#17171a;
-      font-family:var(--font-body);font-size:12px;font-weight:700;color:#fff;text-align:center}
-    .gz-note{margin-top:14px;font-size:12.5px;color:var(--text-3)}
-
-    .gz-steps{counter-reset:s;display:grid;gap:12px}
-    .gz-steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--text-2)}
-    .gz-steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
-      display:grid;place-items:center;background:var(--red);color:#fff;font-family:var(--font-head);font-weight:900;font-size:13px;box-shadow:0 0 16px var(--glow-red)}
-    .gz-steps li b{color:var(--text)}
-    .gz-tips{display:grid;gap:10px;color:var(--text-2)}
-    .gz-tips li{position:relative;padding-left:20px}
-    .gz-tips li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
-    .gz-tips b{color:var(--text)}
-
-    .gz-legal{padding:18px 22px;border-left:3px solid var(--red);border-radius:14px;background:rgba(229,22,30,.06);font-size:13px;color:var(--text-2)}
-    .gz-legal b{color:var(--text)}
-
+    /* ---------- game cards ---------- */
+    .gz-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;counter-reset:g}
+    .gz-card{--c:#e5161e;position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--glass);border:1px solid var(--line);
+      transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;counter-increment:g}
+    .gz-card:hover,.gz-card:focus-within{transform:translateY(-6px);border-color:var(--c);box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
+    .gz-cover{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;
+      background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 55%,transparent),transparent 65%),linear-gradient(145deg,#1a0d0f,#08080a)}
+    .gz-cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.03) 22px 23px)}
+    .gz-cover::after{content:"0" counter(g);position:absolute;top:12px;left:16px;font-family:var(--font-head);font-weight:900;font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.55)}
+    .gz-ico{position:relative;font-size:clamp(64px,9vw,88px);filter:drop-shadow(0 8px 24px rgba(0,0,0,.6));transition:transform .4s var(--ease)}
+    .gz-card:hover .gz-ico{transform:scale(1.12) rotate(-4deg)}
+    .gz-badge{position:absolute;top:12px;right:12px;padding:5px 11px;border-radius:var(--r-pill);background:rgba(0,0,0,.55);border:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+    .gz-body{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
+    .gz-body h3{font-family:var(--font-head);font-weight:900;font-size:21px;text-transform:uppercase;color:var(--text);letter-spacing:-.01em}
+    .gz-body p{font-size:14px;color:var(--text-2);flex:1}
+    .gz-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .gz-tags span{padding:4px 10px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+    .gz-body .gz-btn{margin-top:6px;width:100%;background:var(--c);color:#fff;box-shadow:0 8px 26px color-mix(in srgb,var(--c) 35%,transparent)}
+    .gz-body .gz-btn:hover{filter:brightness(1.15)}
+    .gz-card>a.gz-hit{position:absolute;inset:0;z-index:1}
+    .gz-body .gz-btn{position:relative;z-index:2}
+    .gz-note{text-align:center;font-size:13px;color:var(--text-3);margin-top:30px}
     .gz-footer{position:relative;z-index:2;margin-top:clamp(24px,4vw,48px);border-top:1px solid var(--line);padding:34px 0 46px;background:rgba(8,6,7,.7)}
     .gz-footer-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
     .gz-footer p{font-size:12.5px;color:var(--text-3);max-width:640px}
 
-    /* ---------- responsive ---------- */
-    @media (max-width:980px){
-      .gz-hero-grid{grid-template-columns:1fr}
-      .gz-art{order:-1;max-width:640px;width:100%;margin-inline:auto}
-      .gz-grid-2{grid-template-columns:1fr}
-    }
-    @media (max-width:760px){
-      .gz-links{display:none}
-      .gz-burger{display:block}
-      .gz-files{grid-template-columns:1fr}
-      .gz-screen-wrap{width:100%}
-    }
-    @media (max-width:520px){
-      .gz-wrap{width:min(100% - 28px,var(--wrap))}
-      .gz-btn{padding:0 20px}
-      .gz-btn-xl{height:52px;padding:0 28px;font-size:13px}
-      .gz-toolbar .gz-btn{flex:1 1 calc(50% - 12px)}
-      .gz-toolbar .gz-btn-red{flex-basis:100%}
-      .gz-poster-ui p{display:none}
-      .gz-keys th,.gz-keys td{padding:9px 3px;font-size:13px}
-    }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{animation:none!important;transition:none!important}
-    }
+    @media (max-width:760px){.gz-links{display:none}.gz-burger{display:block}}
+    @media (max-width:520px){.gz-wrap{width:min(100% - 28px,var(--wrap))}.gz-games{grid-template-columns:1fr}.gz-btn{padding:0 20px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
 
-  <!-- Original artwork, defined once and reused (not official Tekken artwork) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="gzBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#1a0709"/><stop offset=".55" stop-color="#0b0708"/><stop offset="1" stop-color="#2a0507"/>
-      </linearGradient>
-      <linearGradient id="gzRed" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ff2a2a"/><stop offset="1" stop-color="#9b0a0f"/>
-      </linearGradient>
-      <linearGradient id="gzSilver" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f1f1f4"/><stop offset="1" stop-color="#8e8e96"/>
-      </linearGradient>
-      <radialGradient id="gzGlow" cx=".5" cy=".42" r=".55">
-        <stop offset="0" stop-color="#e5161e" stop-opacity=".55"/><stop offset="1" stop-color="#e5161e" stop-opacity="0"/>
-      </radialGradient>
-      <symbol id="gz-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-        <rect width="800" height="600" fill="url(#gzBg)"/>
-        <rect width="800" height="600" fill="url(#gzGlow)"/>
-        <!-- arena grid floor -->
-        <g stroke="#ffffff" stroke-opacity=".07" stroke-width="1">
-          <path d="M0 430H800M0 470H800M0 520H800M0 585H800"/>
-          <path d="M400 380L-60 600M400 380L120 600M400 380L260 600M400 380L400 600M400 380L540 600M400 380L680 600M400 380L860 600"/>
-        </g>
-        <!-- emblem -->
-        <g transform="translate(400 250)">
-          <circle r="170" fill="none" stroke="#e5161e" stroke-opacity=".45" stroke-width="2"/>
-          <circle r="150" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 9"/>
-          <circle r="196" fill="none" stroke="#e5161e" stroke-opacity=".18" stroke-width="1"/>
-          <text y="78" text-anchor="middle" font-family="Archivo,Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="230" fill="#e5161e" fill-opacity=".16" letter-spacing="-8">3</text>
-        </g>
-        <!-- slash marks -->
-        <g stroke="url(#gzRed)" stroke-width="9" stroke-linecap="round" opacity=".9">
-          <path d="M335 120L255 330"/><path d="M360 100L280 318" stroke-width="6" opacity=".7"/><path d="M312 138L238 336" stroke-width="4" opacity=".5"/>
-        </g>
-        <!-- fighter A (red): high kick -->
-        <g fill="none" stroke="url(#gzRed)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="278" cy="196" r="22" fill="url(#gzRed)" stroke="none"/>
-          <path d="M290 232L318 318"/>
-          <path d="M296 252L350 232L392 206"/>
-          <path d="M292 256L246 286"/>
-          <path d="M318 318L418 270L506 212"/>
-          <path d="M318 318L300 410L292 462"/>
-        </g>
-        <!-- fighter B (silver): guard stance -->
-        <g fill="none" stroke="url(#gzSilver)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="590" cy="206" r="22" fill="url(#gzSilver)" stroke="none"/>
-          <path d="M586 244L578 332"/>
-          <path d="M586 262L548 290L560 252"/>
-          <path d="M588 262L626 292L612 248"/>
-          <path d="M578 332L548 404L532 462"/>
-          <path d="M578 332L610 404L638 462"/>
-        </g>
-        <!-- floor glow -->
-        <ellipse cx="400" cy="480" rx="300" ry="22" fill="#e5161e" opacity=".14"/>
-        <!-- title -->
-        <text x="400" y="548" text-anchor="middle" font-family="Archivo,Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="64" fill="#ececec" letter-spacing="2">TEKKEN <tspan fill="#e5161e">3</tspan></text>
-      </symbol>
-    </defs>
-  </svg>
-
   <div class="gz-ambient" aria-hidden="true"></div>
 
-  <!-- ============ NAV ============ -->
   <header class="gz-header">
     <div class="gz-wrap">
       <nav class="gz-nav" aria-label="Gaming Zone navigation">
         <a class="gz-logo" href="index.html" aria-label="Aashir Rajpoot — portfolio home"><b>A</b>ASHIR.RAJPOOT</a>
         <div class="gz-links">
           <a href="index.html">Home</a>
-          <a href="fighter-3d.html" aria-current="page">Gaming Zone</a>
+          <a href="gaming-zone.html" aria-current="page">Gaming Zone</a>
           <a class="gz-btn gz-btn-red" href="index.html">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
             Back to Portfolio
@@ -325,428 +163,84 @@
   </div>
 
   <main id="main">
-
-    <!-- ============ HERO ============ -->
     <section class="gz-hero" aria-labelledby="gz-title">
-      <div class="gz-wrap gz-hero-grid">
-        <div>
-          <span class="gz-eyebrow">Gaming Zone</span>
-          <h1 class="gz-title" id="gz-title">Tekken <span>3</span></h1>
-          <span class="gz-underline"></span>
-          <p class="gz-lead">Step into the arena. Load your own copy of the PlayStation classic and fight right here in your browser — no downloads, no plug-ins.</p>
-          <div class="gz-chips" aria-label="Game details">
-            <span class="gz-chip">PlayStation classic</span>
-            <span class="gz-chip">1–2 players</span>
-            <span class="gz-chip">Keyboard &amp; gamepad</span>
-          </div>
-          <div class="gz-cta">
-            <a class="gz-btn gz-btn-red gz-btn-xl" href="#play" id="gz-hero-play">
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-              Enter the Arena
-            </a>
-            <a class="gz-btn gz-btn-outline gz-btn-xl" href="index.html">Back to Portfolio</a>
-          </div>
-        </div>
-        <div class="gz-art" aria-hidden="true">
-          <svg viewBox="0 0 800 600" focusable="false"><use href="#gz-art"/></svg>
-        </div>
+      <div class="gz-wrap">
+        <span class="gz-eyebrow">Aashir Rajpoot · Arcade</span>
+        <h1 class="gz-title" id="gz-title">Gaming <span>Zone</span></h1>
+        <span class="gz-underline"></span>
+        <p class="gz-lead">Choose a game and play instantly in your browser — no install needed.</p>
       </div>
     </section>
 
-    <!-- ============ GAME STAGE ============ -->
-    <section class="gz-section" id="play" aria-labelledby="gz-stage-title">
+    <section class="gz-section" aria-label="All games">
       <div class="gz-wrap">
-        <div class="gz-panel gz-stage" id="gz-stage">
-          <div class="gz-stage-head">
-            <h2 id="gz-stage-title">Game Screen</h2>
-            <span class="gz-live"><i></i><span id="gz-live-text">Ready</span></span>
+        <div class="gz-games">
+        <article class="gz-card" style="--c:#e5161e">
+          <div class="gz-cover" aria-hidden="true"><span class="gz-badge">3D Fighting</span><span class="gz-ico">🥋</span></div>
+          <div class="gz-body">
+            <h3>Steel Arena 3D</h3>
+            <p>An original 3D fighting game — pick your fighter, learn the combos and win the arena right in your browser.</p>
+            <div class="gz-tags"><span>3D</span><span>Fighting</span><span>1P vs CPU</span></div>
+            <a class="gz-btn" href="fighter-3d.html" aria-label="Play Steel Arena 3D">Play Now</a>
           </div>
-
-          <div class="gz-screen-wrap" id="gz-screen-wrap">
-            <div id="game"></div>
-
-            <div class="gz-poster" id="gz-poster">
-              <svg viewBox="0 0 800 600" aria-hidden="true" focusable="false"><use href="#gz-art"/></svg>
-              <div class="gz-poster-ui">
-                <button class="gz-btn gz-btn-red gz-btn-xl gz-pulse" id="gz-play-big" type="button">
-                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-                  Play Game
-                </button>
-                <p>Press play, then pick your Tekken 3 disc image</p>
-              </div>
-            </div>
-
-            <div class="gz-overlay" id="gz-overlay" role="alert">
-              <div class="gz-spin" id="gz-spin" aria-hidden="true"></div>
-              <strong id="gz-overlay-title">Loading emulator…</strong>
-              <p id="gz-overlay-text">Fetching the PlayStation engine. This only takes a moment.</p>
-              <button class="gz-btn gz-btn-outline" id="gz-overlay-close" type="button" hidden>Close</button>
-            </div>
-
-            <button class="gz-fs-exit" id="gz-fs-exit" type="button">Exit fullscreen</button>
+          <a class="gz-hit" href="fighter-3d.html" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="gz-card" style="--c:#e8590c">
+          <div class="gz-cover" aria-hidden="true"><span class="gz-badge">Shooter</span><span class="gz-ico">🎯</span></div>
+          <div class="gz-body">
+            <h3>Sniper Challenge</h3>
+            <p>Elite marksman campaign: 30 missions across 5 locations. Scope in, hold your breath and take the shot.</p>
+            <div class="gz-tags"><span>Missions</span><span>Shooter</span><span>Upgrades</span></div>
+            <a class="gz-btn" href="sniper-challenge.html" aria-label="Play Sniper Challenge">Play Now</a>
           </div>
-
-          <div class="gz-toolbar">
-            <button class="gz-btn gz-btn-red" id="gz-play" type="button">
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-              Play Game
-            </button>
-            <button class="gz-btn gz-btn-outline" id="gz-fs" type="button">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
-              <span id="gz-fs-label">Fullscreen</span>
-            </button>
-            <button class="gz-btn gz-btn-dark" id="gz-exit" type="button" disabled>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
-              Exit Game
-            </button>
-            <a class="gz-btn gz-btn-dark" href="index.html">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
-              Back to Portfolio
-            </a>
+          <a class="gz-hit" href="sniper-challenge.html" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="gz-card" style="--c:#00b8d4">
+          <div class="gz-cover" aria-hidden="true"><span class="gz-badge">Racing</span><span class="gz-ico">🏎️</span></div>
+          <div class="gz-body">
+            <h3>Street Racing</h3>
+            <p>Race, drift and tune. Quick races, circuits, a championship and a garage to upgrade and paint your car.</p>
+            <div class="gz-tags"><span>3D</span><span>Racing</span><span>Garage</span></div>
+            <a class="gz-btn" href="street-racing.html" aria-label="Play Street Racing">Play Now</a>
           </div>
-          <p class="gz-status" id="gz-status" role="status" aria-live="polite"></p>
+          <a class="gz-hit" href="street-racing.html" tabindex="-1" aria-hidden="true"></a>
+        </article>
+        <article class="gz-card" style="--c:#9b5cff">
+          <div class="gz-cover" aria-hidden="true"><span class="gz-badge">2D Fighting</span><span class="gz-ico">🥊</span></div>
+          <div class="gz-body">
+            <h3>Offline Fighter</h3>
+            <p>8 original fighters with combos, special and ultimate moves, blocking and CPU difficulty levels. Works offline.</p>
+            <div class="gz-tags"><span>2D</span><span>Fighting</span><span>Offline</span></div>
+            <a class="gz-btn" href="classic.html#game" aria-label="Play Offline Fighter">Play Now</a>
+          </div>
+          <a class="gz-hit" href="classic.html#game" tabindex="-1" aria-hidden="true"></a>
+        </article>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ GAME FILES ============ -->
-    <section class="gz-section" aria-labelledby="gz-files-title">
-      <div class="gz-wrap">
-        <div class="gz-sec-head">
-          <span class="gz-eyebrow">Step 1</span>
-          <h2 id="gz-files-title">Load your game<span class="d">.</span></h2>
-          <p>Choose the Tekken 3 disc image you own. You can also drag &amp; drop it onto the game screen.</p>
-        </div>
-        <div class="gz-panel gz-card">
-          <div class="gz-files">
-            <div class="gz-file">
-              <label for="gz-game-input">Game disc image (required)</label>
-              <input type="file" id="gz-game-input" accept=".bin,.iso,.img,.chd,.pbp,.mdf,.cbn,.m3u,.zip,.7z,.cue,.cdz,.exe">
-              <small>Best formats: a single <b>.chd</b>, <b>.iso</b> or <b>.bin</b> file.</small>
-              <span class="gz-picked" id="gz-game-picked"></span>
-            </div>
-            <div class="gz-file">
-              <label for="gz-bios-input">PlayStation BIOS (optional)</label>
-              <input type="file" id="gz-bios-input" accept=".bin">
-              <small>Improves compatibility. Use the BIOS dump from your own console.</small>
-              <span class="gz-picked" id="gz-bios-picked"></span>
-            </div>
-          </div>
-          <p class="gz-privacy"><b>Your files stay on your device.</b> They are opened locally by your browser and are never uploaded to this website or to any server. Only the emulator engine itself is downloaded from a public CDN.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTROLS & HOW TO PLAY ============ -->
-    <section class="gz-section" aria-labelledby="gz-controls-title">
-      <div class="gz-wrap">
-        <div class="gz-sec-head">
-          <span class="gz-eyebrow">Step 2</span>
-          <h2 id="gz-controls-title">Controls &amp; instructions<span class="d">.</span></h2>
-        </div>
-        <div class="gz-grid-2">
-          <div class="gz-panel gz-card">
-            <h3>Keyboard controls (Player 1)</h3>
-            <table class="gz-keys">
-              <thead><tr><th scope="col">Action</th><th scope="col">Key</th></tr></thead>
-              <tbody>
-                <tr><td>Move / Crouch / Jump</td><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td></tr>
-                <tr><td>Left Punch (□)</td><td><kbd>S</kbd></td></tr>
-                <tr><td>Right Punch (△)</td><td><kbd>A</kbd></td></tr>
-                <tr><td>Left Kick (✕)</td><td><kbd>X</kbd></td></tr>
-                <tr><td>Right Kick (○)</td><td><kbd>Z</kbd></td></tr>
-                <tr><td>Start / Pause</td><td><kbd>Enter</kbd></td></tr>
-                <tr><td>Select</td><td><kbd>V</kbd></td></tr>
-                <tr><td>L1 / R1 / L2 / R2</td><td><kbd>Q</kbd><kbd>E</kbd><kbd>Tab</kbd><kbd>R</kbd></td></tr>
-              </tbody>
-            </table>
-            <p class="gz-note">These are the emulator’s default keys. You can change them any time from the control-settings button in the emulator’s toolbar. USB and Bluetooth gamepads are detected automatically — press any button on the pad once the game is running. On phones and tablets, an on-screen gamepad appears.</p>
-          </div>
-
-          <div class="gz-panel gz-card">
-            <h3>How to play</h3>
-            <ol class="gz-steps">
-              <li>Press <b>Play Game</b> and choose your Tekken 3 disc image (or pick it in the box above first).</li>
-              <li>Wait for the emulator to load, then press <b>Enter</b> at the title screen to start.</li>
-              <li>Pick a mode and fighter with the arrow keys, confirm with <b>X</b> (✕).</li>
-              <li>Hit <b>Fullscreen</b> for the full arcade feel. Press <b>Esc</b> to leave it.</li>
-            </ol>
-            <h3 style="margin-top:22px">Quick tips</h3>
-            <ul class="gz-tips">
-              <li>Hold <b>←</b> (away from your opponent) to block.</li>
-              <li>Tap a direction twice to dash; combine punches and kicks for combos.</li>
-              <li>Use the emulator toolbar for save states, volume and settings.</li>
-              <li>Click inside the game screen first so the keys go to the game.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="gz-section" aria-label="Legal notice">
-      <div class="gz-wrap">
-        <p class="gz-legal"><b>Fair-play notice.</b> This page only provides a browser-based PlayStation emulator. It does not include, host or distribute any game or BIOS files — you must load a copy you legally own. Tekken is a trademark of Bandai Namco Entertainment; this fan page is not affiliated with or endorsed by them. The artwork on this page is original.</p>
+        <p class="gz-note">More games coming soon.</p>
       </div>
     </section>
   </main>
 
   <footer class="gz-footer">
     <div class="gz-wrap gz-footer-row">
-      <p>Gaming Zone is an independent page of Aashir Rajpoot’s portfolio. Emulation by <a href="https://emulatorjs.org" target="_blank" rel="noopener noreferrer" style="color:var(--silver);text-decoration:underline">EmulatorJS</a>.</p>
+      <p>Gaming Zone is an independent page of Aashir Rajpoot’s portfolio.</p>
       <a class="gz-btn gz-btn-red" href="index.html">Back to Portfolio</a>
     </div>
   </footer>
 
   <script>
   (function () {
-    'use strict';
-
-    /* ================= CONFIG =================
-       gameUrl / biosUrl: leave EMPTY (recommended). With empty values the visitor
-       chooses a file from their own device. Only set these if you have the legal
-       right to host the files — see the notes that came with this page.           */
-    var CONFIG = {
-      gameUrl: '',
-      biosUrl: '',
-      gameName: 'Tekken 3',
-      core: 'psx',
-      dataPath: 'https://cdn.emulatorjs.org/stable/data/'
-    };
-
-    var $ = function (s) { return document.querySelector(s); };
-    var body = document.body;
-    var statusEl = $('#gz-status'), liveText = $('#gz-live-text');
-    var overlay = $('#gz-overlay'), ovTitle = $('#gz-overlay-title'), ovText = $('#gz-overlay-text'),
-        ovSpin = $('#gz-spin'), ovClose = $('#gz-overlay-close');
-    var gameInput = $('#gz-game-input'), biosInput = $('#gz-bios-input');
-    var gamePicked = $('#gz-game-picked'), biosPicked = $('#gz-bios-picked');
-    var wrapEl = $('#gz-screen-wrap'), stageEl = $('#gz-stage');
-    var playBtns = [$('#gz-play'), $('#gz-play-big')];
-    var exitBtn = $('#gz-exit'), fsBtn = $('#gz-fs'), fsLabel = $('#gz-fs-label'), fsExit = $('#gz-fs-exit');
-
-    var gameFile = null, biosFile = null, started = false;
-
-    function setStatus(msg, kind) {
-      statusEl.textContent = msg || '';
-      statusEl.className = 'gz-status' + (kind ? ' is-' + kind : '');
-    }
-    function showOverlay(title, text, opts) {
-      opts = opts || {};
-      ovTitle.textContent = title;
-      ovText.textContent = text;
-      ovSpin.style.display = opts.spin === false ? 'none' : '';
-      ovClose.hidden = !opts.closable;
-      overlay.classList.add('is-on');
-    }
-    function hideOverlay() { overlay.classList.remove('is-on'); }
-    ovClose.addEventListener('click', hideOverlay);
-
-    function extOf(name) {
-      var m = /\.([a-z0-9]+)$/i.exec(name || '');
-      return m ? m[1].toLowerCase() : '';
-    }
-
-    /* Returns '' when the file looks usable, otherwise a friendly explanation. */
-    function checkGame(file) {
-      var e = extOf(file.name);
-      if (e === 'exe') return 'That is a Windows program (.exe). Browsers cannot run .exe files. Please load the game’s disc image instead (.chd, .iso or .bin).';
-      if (e === 'cdz') return 'A .cdz is a compressed disc format used by older Windows emulators. Convert it to .iso/.bin (or .chd) first, then load that file.';
-      if (e === 'cue') return 'A .cue is only a tiny text index. Please choose the matching .bin file instead — or a single .chd / .iso.';
-      if (e === 'rar') return 'Please extract the archive first and load the disc image inside it (.chd, .iso or .bin).';
-      var ok = ['bin', 'iso', 'img', 'chd', 'pbp', 'mdf', 'cbn', 'm3u', 'zip', '7z'];
-      if (ok.indexOf(e) < 0) return 'This file type is not supported. Use a .chd, .iso or .bin disc image.';
-      return '';
-    }
-
-    function acceptGame(file) {
-      if (!file) return false;
-      var problem = checkGame(file);
-      if (problem) {
-        gameFile = null;
-        gamePicked.textContent = '';
-        gameInput.value = '';
-        setStatus(problem, 'error');
-        showOverlay('Can’t use that file', problem, { spin: false, closable: true });
-        return false;
-      }
-      gameFile = file;
-      gamePicked.textContent = '✓ ' + file.name;
-      setStatus('Game file ready: ' + file.name, 'ok');
-      return true;
-    }
-
-    gameInput.addEventListener('change', function () {
-      if (gameInput.files && gameInput.files[0]) acceptGame(gameInput.files[0]);
-    });
-    biosInput.addEventListener('change', function () {
-      var f = biosInput.files && biosInput.files[0];
-      if (!f) { biosFile = null; biosPicked.textContent = ''; return; }
-      if (extOf(f.name) !== 'bin') {
-        biosFile = null; biosPicked.textContent = ''; biosInput.value = '';
-        setStatus('The BIOS file should be a .bin file.', 'error');
-        return;
-      }
-      biosFile = f;
-      biosPicked.textContent = '✓ ' + f.name;
-    });
-
-    /* ---------- launch ---------- */
-    function launch(gameSrc, name, biosSrc) {
-      if (started) return;
-      started = true;
-      body.classList.add('gz-loading');
-      playBtns.forEach(function (b) { b.disabled = true; });
-      exitBtn.disabled = false;
-      liveText.textContent = 'Loading';
-      showOverlay('Loading emulator…', 'Fetching the PlayStation engine. This only takes a moment.');
-
-      window.EJS_player = '#game';
-      window.EJS_core = CONFIG.core;
-      window.EJS_gameUrl = gameSrc;
-      window.EJS_gameName = name || CONFIG.gameName;
-      if (biosSrc) window.EJS_biosUrl = biosSrc;
-      window.EJS_pathtodata = CONFIG.dataPath;
-      window.EJS_startOnLoaded = true;
-      window.EJS_color = '#e5161e';
-
-      var s = document.createElement('script');
-      s.src = CONFIG.dataPath + 'loader.js';
-      s.onload = function () {
-        // The emulator draws itself into #game. Give it a moment, then reveal it.
-        window.setTimeout(function () {
-          hideOverlay();
-          body.classList.remove('gz-loading');
-          body.classList.add('gz-playing');
-          liveText.textContent = 'Playing';
-          setStatus('Click inside the screen if the keys don’t respond.', '');
-        }, 1200);
-      };
-      s.onerror = function () {
-        started = false;
-        body.classList.remove('gz-loading');
-        playBtns.forEach(function (b) { b.disabled = false; });
-        exitBtn.disabled = true;
-        liveText.textContent = 'Ready';
-        var msg = 'The emulator engine could not be downloaded. Check your internet connection, disable any content blocker for this page, and try again.';
-        setStatus(msg, 'error');
-        showOverlay('Couldn’t load the emulator', msg, { spin: false, closable: true });
-      };
-      document.body.appendChild(s);
-    }
-
-    function startPlay() {
-      if (started) return;
-      // 1) Game hosted by the site owner (only if CONFIG.gameUrl is set).
-      if (CONFIG.gameUrl) {
-        launch(CONFIG.gameUrl, CONFIG.gameName, CONFIG.biosUrl || (biosFile ? URL.createObjectURL(biosFile) : ''));
-        return;
-      }
-      // 2) Visitor already picked a file.
-      if (gameFile) {
-        launch(URL.createObjectURL(gameFile), gameFile.name.replace(/\.[^.]+$/, ''), biosFile ? URL.createObjectURL(biosFile) : '');
-        return;
-      }
-      // 3) Ask for the file (this click is a user gesture, so the picker opens).
-      setStatus('Choose your Tekken 3 disc image to begin…', '');
-      gameInput.click();
-    }
-
-    // After choosing a file through the Play button's picker, start straight away.
-    var waitingPick = false;
-    playBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (!CONFIG.gameUrl && !gameFile) waitingPick = true;
-        startPlay();
-      });
-    });
-    gameInput.addEventListener('change', function () {
-      if (waitingPick && gameFile) { waitingPick = false; startPlay(); }
-    });
-    gameInput.addEventListener('cancel', function () { waitingPick = false; });
-
-    exitBtn.addEventListener('click', function () { window.location.reload(); });
-
-    /* Hero "Enter the Arena" just scrolls to the stage (plain anchor) — nothing to wire. */
-
-    /* ---------- drag & drop onto the screen ---------- */
-    ['dragenter', 'dragover'].forEach(function (ev) {
-      wrapEl.addEventListener(ev, function (e) { if (started) return; e.preventDefault(); stageEl.classList.add('gz-dragging'); });
-    });
-    ['dragleave', 'drop'].forEach(function (ev) {
-      wrapEl.addEventListener(ev, function () { stageEl.classList.remove('gz-dragging'); });
-    });
-    wrapEl.addEventListener('drop', function (e) {
-      if (started) return;
-      e.preventDefault();
-      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (f && acceptGame(f)) startPlay();
-    });
-
-    /* ---------- fullscreen (with iOS/older-browser fallback) ---------- */
-    function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
-    function isFs() { return fsElement() === wrapEl || wrapEl.classList.contains('gz-pseudo-fs'); }
-    function syncFsUi() {
-      var on = isFs();
-      fsLabel.textContent = on ? 'Exit Fullscreen' : 'Fullscreen';
-      fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    function enterPseudo() {
-      wrapEl.classList.add('gz-pseudo-fs');
-      body.classList.add('gz-pseudo-lock');
-      syncFsUi();
-    }
-    function leavePseudo() {
-      wrapEl.classList.remove('gz-pseudo-fs');
-      body.classList.remove('gz-pseudo-lock');
-      syncFsUi();
-    }
-    function toggleFs() {
-      if (isFs()) {
-        if (wrapEl.classList.contains('gz-pseudo-fs')) { leavePseudo(); return; }
-        var exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) { try { var p = exit.call(document); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-        return;
-      }
-      var req = wrapEl.requestFullscreen || wrapEl.webkitRequestFullscreen;
-      if (req) {
-        try {
-          var r = req.call(wrapEl);
-          if (r && r.catch) r.catch(enterPseudo);
-        } catch (e) { enterPseudo(); }
-      } else {
-        enterPseudo();
-      }
-    }
-    fsBtn.addEventListener('click', toggleFs);
-    fsExit.addEventListener('click', leavePseudo);
-    document.addEventListener('fullscreenchange', syncFsUi);
-    document.addEventListener('webkitfullscreenchange', syncFsUi);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && wrapEl.classList.contains('gz-pseudo-fs')) leavePseudo();
-    });
-
-    /* ---------- keep arrow keys / space from scrolling the page while playing ---------- */
-    window.addEventListener('keydown', function (e) {
-      if (!body.classList.contains('gz-playing')) return;
-      var t = e.target, tag = t && t.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') return;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) > -1) e.preventDefault();
-    }, { passive: false });
-
-    /* ---------- mobile menu ---------- */
-    var burger = $('#gz-burger'), menu = $('#gz-mobile');
+    var burger = document.getElementById('gz-burger'), menu = document.getElementById('gz-mobile');
     function setMenu(open) {
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.classList.toggle('is-open', open);
-      body.style.overflow = open ? 'hidden' : '';
+      document.body.style.overflow = open ? 'hidden' : '';
     }
     burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 760) setMenu(false); });
-
-    syncFsUi();
   })();
   </script>
 </body>
