@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludo Friends</title>
+<link rel="stylesheet" href="./ludo.css">
+</head>
+<body>
+<header><h1>🎲 Ludo Friends</h1><span id="who"></span><button id="logout" hidden>Logout</button></header>
+
+<main>
+<section id="auth">
+  <input id="email" type="email" placeholder="Email">
+  <input id="username" placeholder="Username (sign up only)">
+  <input id="password" type="password" placeholder="Password (min 6)">
+  <div class="row">
+    <button id="login">Login</button>
+    <button id="signup">Sign up</button>
+    <button id="reset" class="ghost">Forgot password</button>
+  </div>
+  <p id="msg"></p>
+</section>
+
+<section id="lobby" hidden>
+  <p>Coins: <b id="coins">0</b></p>
+  <div class="row">
+    <button id="create">Create private room</button>
+    <input id="code" placeholder="Room code" maxlength="5">
+    <button id="join">Join</button>
+  </div>
+</section>
+
+<section id="room" hidden>
+  <h2>Room <span id="rcode"></span></h2>
+  <p id="players"></p>
+  <button id="start" hidden>Start match</button>
+  <svg id="board" viewBox="0 0 500 500" hidden></svg>
+  <div class="row"><button id="roll" hidden>Roll dice</button><b id="dice"></b></div>
+  <p id="status"></p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="./ludo.js"></script>
+</body>
+</html>
