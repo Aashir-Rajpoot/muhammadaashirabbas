@@ -844,6 +844,8 @@ document.getElementById('btn-gift-next').addEventListener('click', ()=>{
 /* ============================================================
    STEP 6 — COMPLIMENT CARDS
    ============================================================ */
+// SECURITY: birthdayName is typed by the visitor; escape it wherever it is placed into innerHTML.
+function _escHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function complimentMessages(){
   return [
     `${birthdayName}, never forget how awesome you are.`,
@@ -860,7 +862,7 @@ function buildCards(){
   complimentMessages().forEach(msg=>{
     const card = document.createElement('div');
     card.className = 'flip-card';
-    card.innerHTML = `<div class="flip-inner"><div class="flip-face flip-front">Open Me 👀</div><div class="flip-face flip-back">${msg}</div></div>`;
+    card.innerHTML = `<div class="flip-inner"><div class="flip-face flip-front">Open Me 👀</div><div class="flip-face flip-back">${_escHtml(msg)}</div></div>`;
     card.addEventListener('click', ()=>{
       if(!card.classList.contains('flipped')){
         gameState.cardsOpened++;
@@ -913,7 +915,7 @@ function choosePower(power, btnEl){
   else if(power.id === 'freedom'){ spawnEmoji(['🦋'], cx, cy, 8); }
   else if(power.id === 'queen'){ spawnEmoji(['👑','✨'], cx, cy, 10); }
   const revealEl = document.getElementById('power-reveal');
-  revealEl.innerHTML = `<p class="line script" style="animation:none; opacity:1;">${birthdayName} chose: <strong>${power.label}</strong></p>`;
+  revealEl.innerHTML = `<p class="line script" style="animation:none; opacity:1;">${_escHtml(birthdayName)} chose: <strong>${power.label}</strong></p>`;
   requestAnimationFrame(()=> revealEl.classList.add('show'));
   document.getElementById('btn-power-next').style.display = 'inline-block';
 }
