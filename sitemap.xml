@@ -67,7 +67,11 @@
         </image:image>
     </url>
     <url>
-        <loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/download-app.html</loc>
+        <loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gaming-zone</loc>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/download-app</loc>
         <lastmod>2026-08-24</lastmod>
         <priority>0.6</priority>
     </url>
