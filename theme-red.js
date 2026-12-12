@@ -6,6 +6,7 @@
   var PAGES = [
     ['index.html', 'Home', 'Main portfolio', 'H'],
     ['aboutus.html', 'About Me', 'Story & background', 'A'],
+    ['vlogs.html', 'Mini Vlogs', 'Daily life on Facebook', 'V'],
     ['classic.html', 'Classic / Aashir OS', 'Original interactive homepage', 'C'],
     ['SocialMedia.html', 'Social Media', 'All my profiles', 'S'],
     ['download-app.html', 'Download App', 'Install the web app', 'D'],
