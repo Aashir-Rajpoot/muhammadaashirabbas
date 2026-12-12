@@ -1,11 +1,15 @@
 // SECURITY: bumped v10 -> v11 so returning visitors drop cached copies of app.js / admin.html that
 // predate the XSS fixes (this worker is cache-first, so unchanged cache names keep serving old code).
-const CACHE = 'aashir-x-v11';
+// v12: Mini Vlogs page added + nav links updated in index.html / theme-red.js (cache-first worker => must bump so returning visitors see them).
+const CACHE = 'aashir-x-v12';
 const SHELL = [
   './',
   './aboutus',
   './index.html',
   './aboutus.html',
+  './vlogs',
+  './vlogs.css',
+  './vlogs.js',
   './style.css',
   './app.js',
   // --- new cinematic homepage + the original homepage (now classic.html) ---
