@@ -1,0 +1,140 @@
+/* =========================================================================
+   vlogs.css — "Aashir Rajpoot — Mini Vlogs" page (vlogs.html)
+   Loads AFTER portfolio.css + theme-red.css and re-uses their design tokens
+   (--bg, --red, --line, --glass, --font-head, --r-card, --ease ...), so the
+   page follows the same dark & red cinematic system as the homepage.
+   All selectors are prefixed .vl- — nothing here touches another page.
+   ========================================================================= */
+
+.vl-page main{padding-top:clamp(92px,11vw,120px)}
+
+/* ---------- hero ---------- */
+.vl-hero{
+  position:relative;width:min(100% - 32px,1240px);margin-inline:auto;isolation:isolate;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-hero);background:#0b0809;
+  padding:clamp(44px,8vw,104px) clamp(22px,5vw,72px);
+}
+.vl-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(46% 80% at 88% 30%,rgba(229,22,30,.46),rgba(155,10,15,.28) 45%,transparent 75%),
+    radial-gradient(40% 60% at 0% 0%,rgba(74,0,0,.55),transparent 70%),
+    linear-gradient(180deg,#120708,#0a0607);
+}
+.vl-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:-1;background:linear-gradient(0deg,rgba(8,5,6,.75),transparent);pointer-events:none}
+.vl-hero-copy{max-width:min(660px,100%);position:relative;z-index:2}
+.vl-hero .eyebrow{margin-bottom:18px}
+.vl-title{
+  font-family:var(--font-head);font-weight:900;text-transform:uppercase;color:#fff;
+  font-size:clamp(38px,6.4vw,92px);line-height:.94;letter-spacing:-.025em;text-shadow:0 0 36px rgba(255,255,255,.16);
+}
+.vl-title span{display:block}
+.vl-title .vl-accent{color:var(--red)}
+.vl-sub{margin-top:22px;font-size:clamp(14px,1.25vw,17px);line-height:1.65;color:var(--text);max-width:46ch}
+.vl-chips{margin-top:20px}
+.vl-hero .hero-btns{margin-top:28px}
+.vl-bignum{
+  position:absolute;right:clamp(16px,4vw,60px);bottom:clamp(-30px,-2vw,-10px);z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--font-head);font-weight:900;line-height:.8;letter-spacing:-.04em;font-size:clamp(150px,26vw,380px);
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);
+}
+.vl-bignum small{display:block;margin:0 0 14px 6px;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--text-3);-webkit-text-stroke:0;line-height:1}
+
+/* ---------- gallery ---------- */
+.vl-gallery{padding-block:var(--sp-section) clamp(40px,6vw,80px)}
+.vl-lead{max-width:56ch;text-align:center;margin-top:6px;color:var(--text-2)}
+.vl-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);
+  width:min(100% - 40px,1160px);margin:clamp(34px,5vw,56px) auto 0;
+}
+.vl-card{
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--r-card);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .45s var(--ease),border-color .3s,box-shadow .35s;
+}
+.vl-card:hover,.vl-card:focus-within{transform:translateY(-4px);border-color:var(--line-red);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 34px var(--glow-red)}
+
+/* player: aspect ratio is set per card with --ratio (default 9/16 for vertical mini vlogs) */
+.vl-player{position:relative;aspect-ratio:var(--ratio,9/16);background:#0b0809;overflow:hidden;border-bottom:1px solid var(--line)}
+.vl-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vl-start{
+  position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  border:0;padding:20px;color:var(--text);text-align:center;cursor:pointer;
+  background:
+    radial-gradient(70% 55% at 50% 42%,rgba(229,22,30,.34),transparent 72%),
+    linear-gradient(180deg,#160a0c,#0a0607);
+}
+.vl-start::before{ /* faint editorial grid lines — decorative, not a fake thumbnail */
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);
+}
+.vl-start[hidden],.vl-fallback[hidden]{display:none}
+.vl-start>*{position:relative}
+.vl-num{
+  font-family:var(--font-head);font-weight:900;font-size:clamp(72px,9vw,120px);line-height:.85;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);transition:-webkit-text-stroke-color .3s;
+}
+.vl-play{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.04);
+  transition:background .3s,border-color .3s,transform .4s var(--ease),box-shadow .3s;
+}
+.vl-play svg{width:22px;height:22px;margin-left:3px;fill:#fff}
+.vl-start:hover .vl-play,.vl-start:focus-visible .vl-play{background:var(--red);border-color:var(--red);transform:scale(1.08);box-shadow:0 0 32px var(--glow-red)}
+.vl-start:hover .vl-num{-webkit-text-stroke-color:rgba(255,42,42,.6)}
+.vl-start:focus-visible{outline-offset:-6px}
+.vl-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text)}
+.vl-src{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.vl-loading{position:absolute;inset:0;display:grid;place-items:center;background:#0a0607;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text-3);pointer-events:none;transition:opacity .4s}
+.vl-loading span{animation:vlPulse 1.4s ease-in-out infinite}
+.vl-loading.is-done{opacity:0;visibility:hidden}
+@keyframes vlPulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+.vl-body{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px;flex:1}
+.vl-idx{font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.vl-card h3{font-family:var(--font-head);font-weight:800;font-size:clamp(20px,1.9vw,24px);line-height:1.1;letter-spacing:-.01em;color:#fff;margin-top:6px}
+.vl-by{font-size:12.5px;color:var(--text-2);margin-top:6px}
+.vl-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.vl-actions .btn{height:42px}
+.vl-fallback{font-size:12px;color:var(--text-3)}
+.vl-fallback a{color:var(--text);border-bottom:1px solid var(--red)}
+.vl-fallback.is-slow{color:var(--text-2)}
+.vl-note{text-align:center;font-size:11.5px;color:var(--text-3);margin:26px auto 0;width:min(100% - 40px,60ch)}
+
+/* ---------- about strip ---------- */
+.vl-about-sec{padding-block:clamp(30px,5vw,70px) var(--sp-section)}
+.vl-about{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:start;
+  width:min(100% - 40px,1100px);margin-inline:auto;padding:clamp(24px,4vw,44px);
+}
+.vl-about h2{font-family:var(--font-head);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;color:var(--text);font-size:clamp(26px,3.4vw,42px)}
+.vl-about h2 .dot{color:var(--red)}
+.vl-about p{margin-top:16px;font-size:14.5px;color:var(--text-2)}
+.vl-about p a,.vl-about .vl-links a{color:#fff;border-bottom:1px solid var(--red)}
+.vl-about h3{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.vl-links{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.vl-links li{font-size:14px}
+.vl-links a{display:inline-block;padding-bottom:1px;transition:color .25s}
+.vl-links a:hover{color:var(--red-hot)}
+
+.site-footer .foot nav a[aria-current="page"]{color:var(--red-hot)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .vl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vl-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 14px)}
+  .vl-about{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .vl-hero{padding-bottom:clamp(150px,42vw,190px)}
+  .vl-bignum{right:14px;bottom:-8px;font-size:clamp(110px,36vw,160px)}
+  .vl-bignum small{display:none}
+  .vl-grid{grid-template-columns:1fr;max-width:420px}
+  .vl-card:last-child:nth-child(odd){width:auto;justify-self:stretch}
+}
+
+/* ---------- no-JS: the player button cannot work, so the Facebook link carries the card ---------- */
+.no-js .vl-start{cursor:default}
+.no-js .vl-play,.no-js .vl-label{display:none}
