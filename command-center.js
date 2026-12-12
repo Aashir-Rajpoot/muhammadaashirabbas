@@ -62,6 +62,7 @@
       { title: 'Connect', meta: 'Section · Social', run: function () { scrollToId('connect'); } },
       { title: 'FAQ', meta: 'Section', run: function () { scrollToId('faq'); } },
       { title: 'Full About Page', meta: 'Page', run: function () { window.location.href = '/aboutus'; } },
+      { title: 'Mini Vlogs', meta: 'Page', run: function () { window.location.href = '/vlogs'; } },
       { title: 'Download App', meta: 'Page', run: function () { window.location.href = '/download-app.html'; } },
       { title: 'AASHIR OS', meta: 'System', run: function () { openOS(); } },
       { title: 'System Diagnostic', meta: 'System', run: function () { openSystemPanel(); } }
@@ -136,6 +137,7 @@
     { label: 'Connect', hint: 'Social links', run: function () { scrollToId('connect'); } },
     { label: 'AASHIR OS', hint: 'Enter OS', run: function () { openOS(); } },
     { label: 'System', hint: 'Diagnostic panel', run: function () { openSystemPanel(); } },
+    { label: 'Mini Vlogs', hint: 'Daily life videos', run: function () { window.location.href = '/vlogs'; } },
     { label: 'Download App', hint: 'PWA install', run: function () { window.location.href = '/download-app.html'; } }
   ];
 
