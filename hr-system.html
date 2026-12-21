@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HR-System IUB Project | Aashir Rajpoot</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:#0a0708;color:#eee;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.back{position:fixed;top:20px;left:24px;z-index:3;color:#bbb;text-decoration:none;font-weight:600}
+main{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:48px;max-width:1140px;margin:auto;padding:80px 24px}
+h1{font:clamp(40px,6vw,76px)/1.02 "Archivo Black",Impact,sans-serif;text-transform:uppercase}
+h1 span{display:block;animation:up 1s cubic-bezier(.2,.9,.2,1) both}h1 span+span{animation-delay:.15s;background:linear-gradient(90deg,#ff2a2a,#ffb3b3,#e3141c,#ff2a2a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s .15s both,shine 5s linear infinite}
+p{color:#b9aeb0;max-width:44ch;margin:20px 0 30px;animation:up 1s .3s both}
+.btns{display:flex;gap:14px;flex-wrap:wrap;animation:up 1s .45s both}
+.btns a{position:relative;overflow:hidden;padding:15px 26px;border-radius:40px;border:1px solid #e3141c;color:#fff;text-decoration:none;font-weight:700;transition:transform .25s,box-shadow .25s}
+.btns a:hover,.btns a:focus-visible{transform:translateY(-4px);box-shadow:0 12px 34px #ff2a2a66}.dl{background:#e3141c}
+.dl:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff7,transparent);animation:sweep 2.6s infinite}
+small{display:block;margin-top:16px;color:#8d8285}
+.stage{perspective:1100px;position:relative;display:grid;place-items:center;min-height:420px}
+.ring{position:absolute;width:420px;max-width:92vw;aspect-ratio:1;border:1px dashed #e3141c66;border-radius:50%;animation:spin 24s linear infinite}
+.ring:before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 24px #ff2a2a}
+.ring.b{width:320px;animation:spin 14s linear infinite reverse}
+.card{position:relative;width:min(360px,86vw);padding:22px;border-radius:22px;background:#171012ee;border:1px solid #ff2a2a44;box-shadow:0 30px 80px #000a,0 0 60px #e3141c33;transform-style:preserve-3d;animation:float 6s ease-in-out infinite;transition:transform .2s}
+.card b{display:block;transform:translateZ(40px)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin:18px 0;transform:translateZ(60px)}
+.bars i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:linear-gradient(#ff4b4b,#5c070b);transform-origin:bottom;animation:grow 1.2s var(--d) both,pulse 2.4s var(--d) ease-in-out infinite alternate}
+.chips{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;transform:translateZ(30px)}.chips span{padding:4px 10px;border:1px solid #ffffff22;border-radius:20px}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes shine{to{background-position:300% 0}}@keyframes sweep{60%,100%{left:130%}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{translate:0 -16px}}@keyframes grow{from{scale:1 0}}@keyframes pulse{to{transform:scaleY(.72)}}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="fx" aria-hidden="true"></canvas><a class="back" href="index.html#work">← Back to projects</a>
+<main><section><h1><span>HR-System</span><span>IUB Project</span></h1>
+<p>People and performance management: employees, attendance, payroll, training and reports on one dashboard, on the web and on Windows.</p>
+<div class="btns"><a href="https://soulofiub.github.io/HR-People-Performance-System/" target="_blank" rel="noopener noreferrer">Open web app</a>
+<a class="dl" href="https://github.com/soulofiub/HR-People-Performance-System/releases/latest/download/PeoplePerformance-Setup.exe">Download for Windows</a></div>
+<small>Windows 10 or 11 (64-bit), about 80 MB. Sign-in is limited to approved accounts.</small></section>
+<div class="stage"><div class="ring"></div><div class="ring b"></div><div class="card" id="card"><b>Workforce dashboard</b><div class="bars" aria-hidden="true"><i style="--h:40%;--d:.1s"></i><i style="--h:62%;--d:.2s"></i><i style="--h:50%;--d:.3s"></i><i style="--h:78%;--d:.4s"></i><i style="--h:68%;--d:.5s"></i><i style="--h:96%;--d:.6s"></i></div><div class="chips"><span>Attendance</span><span>Payroll</span><span>Performance</span><span>Training</span></div></div></div></main>
+<script>
+const c=document.getElementById('fx'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,P;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.5,b:(Math.random()-.5)*.5}))}
+function draw(){x.clearRect(0,0,W,H);P.forEach((p,i)=>{p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H;x.fillStyle='#ff2a2a';x.fillRect(p.x,p.y,2,2);for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle='rgba(227,20,28,'+(1-d/120)*.35+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});if(!still)requestAnimationFrame(draw)}
+size();draw();addEventListener('resize',()=>{size();if(still)draw()});
+const card=document.getElementById('card');if(!still)addEventListener('pointermove',e=>{card.style.transform=`rotateY(${(e.clientX/W-.5)*22}deg) rotateX(${(.5-e.clientY/H)*16}deg)`});
+</script></body></html>
