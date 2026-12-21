@@ -249,7 +249,7 @@ body.is-ready .hero-copy>:nth-child(1){transition-delay:.45s}
 .work-head .pill-link{margin-top:10px}
 .work-grid{
   position:relative;z-index:10;width:min(100% - 40px,1100px);flex:1;min-height:0;margin:clamp(14px,2.4vh,26px) 0 clamp(18px,3vh,34px);
-  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:14px;perspective:1400px;
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:14px;perspective:1400px;
 }
 .tile{
   position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);
