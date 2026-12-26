@@ -130,4 +130,9 @@
             <image:caption>Photo 8 of 8 in the personal gallery of Aashir Rajpoot (Muhammad Aashir Abbas), originally shared on Facebook.</image:caption>
         </image:image>
     </url>
+    <url>
+        <loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/forums</loc>
+        <lastmod>2026-12-26</lastmod>
+        <priority>0.9</priority>
+    </url>
 </urlset>
