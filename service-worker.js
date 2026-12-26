@@ -1,7 +1,7 @@
 // SECURITY: bumped v10 -> v11 so returning visitors drop cached copies of app.js / admin.html that
 // predate the XSS fixes (this worker is cache-first, so unchanged cache names keep serving old code).
 // v12: Mini Vlogs page added + nav links updated in index.html / theme-red.js (cache-first worker => must bump so returning visitors see them).
-const CACHE = 'aashir-x-v13';
+const CACHE = 'aashir-x-v15';
 const SHELL = [
   './',
   './aboutus',
@@ -11,6 +11,8 @@ const SHELL = [
   './vlogs.css',
   './vlogs.js',
   './style.css',
+  './gallery.css',
+  './gallery.js',
   './app.js',
   // --- new cinematic homepage + the original homepage (now classic.html) ---
   './portfolio.css',
@@ -76,7 +78,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).then((res) => {
         const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        if (res.ok) caches.open(CACHE).then((cache) => cache.put(event.request, copy));
         return res;
       }).catch(() => caches.match('./'));
     })
