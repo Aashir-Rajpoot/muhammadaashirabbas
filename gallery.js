@@ -15,7 +15,7 @@
     var li = list[current], img = li.querySelector('img'), src = img.getAttribute('src');
     q('.gal-big').src = src;
     q('.gal-big').alt = img.alt;
-    q('#gal-box-title').textContent = li.querySelector('h3').textContent;
+    q('#gal-box-title').textContent = li.querySelector('figcaption h2, figcaption h3').textContent;
     q('.gal-desc').textContent = li.querySelector('p').textContent;
     q('.gal-dl').href = src;
     q('.gal-dl').setAttribute('download', src.split('/').pop());
