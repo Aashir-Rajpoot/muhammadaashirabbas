@@ -33,6 +33,13 @@ input,textarea,select{width:100%;background:#141012;color:#ececec;border:1px sol
 <noscript><p>Please enable JavaScript to read and post in the forum.</p></noscript>
 </main>
 <footer class="meta">Muhammad Aashir Abbas (Aashir Rajpoot). Be respectful: no spam, abuse or private information.</footer>
+<script>
+// If the module or Firebase fails to load, do not stay on "Loading" forever.
+setTimeout(function () {
+  var p = document.querySelector('#app > p');
+  if (p && p.textContent.indexOf('Loading') === 0) p.textContent = 'Could not load discussions. Check your connection and refresh.';
+}, 15000);
+</script>
 <script type="module" src="forums.js"></script>
 </body>
 </html>
