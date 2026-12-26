@@ -7,6 +7,15 @@ const CATS = { general:'General Discussion', 'web-development':'Web Development'
 const PER = 10, app = document.getElementById('app'), msg = document.getElementById('msg');
 const q = new URLSearchParams(location.search);
 let user = null;
+const myName = () => (user.displayName || 'Member').slice(0, 60); // rules cap names at 60
+const AUTH_ERRORS = {
+  'auth/unauthorized-domain': 'Google sign-in is not enabled for this website address yet.',
+  'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups and try again.',
+  'auth/popup-closed-by-user': 'Sign-in window was closed before finishing.',
+  'auth/operation-not-allowed': 'This sign-in method is not enabled.',
+  'auth/invalid-credential': 'Incorrect email or password.',
+  'auth/email-already-in-use': 'That email is already registered. Leave the name empty to log in.'
+};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date = t => t ? t.toDate().toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '';
@@ -36,7 +45,7 @@ function onSubmit(id, fn) {
 }
 function fail(e) {
   console.error(e);
-  msg.textContent = e.code === 'permission-denied' ? 'Not allowed. Wait 30 seconds between posts and check the text length.' : e.message;
+  msg.textContent = e.code === 'permission-denied' ? 'Not allowed. Wait 30 seconds between posts and check the text length.' : AUTH_ERRORS[e.code] || e.message;
   msg.scrollIntoView({block:'center'});
 }
 function clean(s, min, max) {
@@ -46,7 +55,7 @@ function clean(s, min, max) {
   return s;
 }
 // every post or reply also stamps the profile, which the rules use as a 30 s spam limit
-const stamp = b => b.set(doc(db,'fusers',user.uid), {name:user.displayName || 'Member', lastPost:serverTimestamp()}, {merge:true});
+const stamp = b => b.set(doc(db,'fusers',user.uid), {name:myName(), lastPost:serverTimestamp()}, {merge:true});
 
 async function home() {
   const cat = CATS[q.get('c')] ? q.get('c') : '', s = (q.get('s') || '').trim(), sort = q.get('sort') || 'latest';
@@ -92,7 +101,7 @@ async function thread(id) {
   ${user ? '<form id="reply"><textarea name="body" rows="4" placeholder="Write a reply" aria-label="Reply" required></textarea><button class="red">Post reply</button></form>' : `<a class="btn red" href="/forums?login=1&next=${encodeURIComponent('?t='+id)}">Log in to reply</a>`}`;
   onSubmit('reply', async f => {
     const r = doc(collection(db,'freplies')), b = writeBatch(db);
-    b.set(r, {postId:id, uid:user.uid, name:user.displayName || 'Member', body:clean(f.body,2,5000), createdAt:serverTimestamp()});
+    b.set(r, {postId:id, uid:user.uid, name:myName(), body:clean(f.body,2,5000), createdAt:serverTimestamp()});
     b.update(ref, {replies:increment(1), activeAt:serverTimestamp(), lastReply:r.id}); stamp(b);
     await b.commit(); location.reload();
   });
@@ -133,7 +142,7 @@ function create() {
   app.innerHTML = `<h1>New discussion</h1><form id="new"><input name="title" placeholder="Title (8-150 characters)" aria-label="Title" required maxlength="150"><select name="cat" aria-label="Category">${catOptions('general')}</select><textarea name="body" rows="10" placeholder="Describe it in detail (at least 20 characters)" aria-label="Description" required></textarea><button class="red">Publish</button></form>`;
   onSubmit('new', async f => {
     const r = doc(collection(db,'fposts')), b = writeBatch(db);
-    b.set(r, {uid:user.uid, name:user.displayName || 'Member', title:clean(f.title,8,150), cat:f.cat, body:clean(f.body,20,10000), createdAt:serverTimestamp(), activeAt:serverTimestamp(), likes:0, replies:0});
+    b.set(r, {uid:user.uid, name:myName(), title:clean(f.title,8,150), cat:f.cat, body:clean(f.body,20,10000), createdAt:serverTimestamp(), activeAt:serverTimestamp(), likes:0, replies:0});
     stamp(b); await b.commit(); go('/forums?t='+r.id);
   });
 }
@@ -143,7 +152,10 @@ function login(next = q.get('next') || '') {
   const done = () => go('/forums' + (next.startsWith('?') ? next : ''));
   app.innerHTML = `<h1>Log in or register</h1><button id="google" class="red">Continue with Google</button>
   <form id="auth"><input name="name" placeholder="Display name (only to register)" aria-label="Display name" maxlength="40"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password (6+ characters)" aria-label="Password" required minlength="6"><button class="red">Log in / Register</button></form><button id="reset">Forgot password</button>`;
-  document.getElementById('google').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).then(done, fail);
+  document.getElementById('google').onclick = e => {
+    const b = e.currentTarget; b.disabled = true; msg.textContent = ''; // one popup at a time
+    signInWithPopup(auth, new GoogleAuthProvider()).then(done, err => { b.disabled = false; fail(err); });
+  };
   document.getElementById('reset').onclick = () => { const e = document.querySelector('[name=email]').value; e ? sendPasswordResetEmail(auth, e).then(() => msg.textContent = 'Reset email sent.', fail) : msg.textContent = 'Enter your email first.'; };
   onSubmit('auth', async f => {
     const name = f.name.trim();
