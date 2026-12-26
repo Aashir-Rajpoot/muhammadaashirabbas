@@ -5,6 +5,7 @@
   var root = d.documentElement, mode = root.getAttribute('data-rt');
   var PAGES = [
     ['index.html', 'Home', 'Main portfolio', 'H'],
+    ['gallery.html', 'My Gallery', 'Personal photos', 'P'],
     ['aboutus.html', 'About Me', 'Story & background', 'A'],
     ['vlogs.html', 'Mini Vlogs', 'Daily life on Facebook', 'V'],
     ['classic.html', 'Classic / Aashir OS', 'Original interactive homepage', 'C'],
@@ -27,11 +28,11 @@
     var nav = d.createElement('header');
     nav.innerHTML =
       '<nav class="rt-nav" aria-label="Primary"><a class="rt-logo" href="index.html"><b>A</b>ASHIR.RAJPOOT</a>' +
-      '<div class="rt-links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a>' +
+      '<div class="rt-links"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#skills">Skills</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a>' +
       '<div class="nav-pages"><button class="pages-btn" type="button" aria-expanded="false" aria-haspopup="true">Pages<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 3l4 4 4-4"/></svg></button><div class="pages-menu" role="menu">' + links + '</div></div></div>' +
       '<a class="rt-cta" href="index.html#contact">Let’s Talk</a>' +
       '<button class="rt-burger" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav>' +
-      '<div class="rt-mobile" id="rt-mobile"><h4>Sections</h4><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a><h4>All pages</h4>' + mob + '</div>';
+      '<div class="rt-mobile" id="rt-mobile"><h4>Sections</h4><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#skills">Skills</a><a href="gallery.html">Gallery</a><a href="index.html#contact">Contact</a><h4>All pages</h4>' + mob + '</div>';
     d.body.insertBefore(nav, d.body.firstChild);
     var b = nav.querySelector('.rt-burger'), m = nav.querySelector('.rt-mobile');
     b.addEventListener('click', function () {
