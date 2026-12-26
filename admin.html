@@ -192,7 +192,7 @@ let chartsLoaded = false;
 // SECURITY: this page holds the admin session, so Chart.js is self-hosted (same version, 4.4.4)
 // and pinned with Subresource Integrity instead of being pulled from three third-party CDNs.
 const CHART_JS_SOURCES = [
-  "./vendor/chart.umd.js"
+  "./chart.umd.js"
 ];
 const CHART_JS_INTEGRITY = "sha384-hAJ45fzetBP2IfCoEczAXX5gx1FPmhv9CEq9poVR+t+M0RAZKkxTfZ7M/2Cj9dHP";
 function loadScript(src) {
