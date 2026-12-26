@@ -133,6 +133,90 @@ service cloud.firestore {
       );
     }
 
+    // ---------------- Forum ----------------
+    function signedIn() { return request.auth != null; }
+    function str(v, a, b) { return v is string && v.size() >= a && v.size() <= b; }
+    function cooled() {
+      return getAfter(/databases/$(database)/documents/fusers/$(request.auth.uid)).data.lastPost == request.time;
+    }
+
+    match /fusers/{uid} {
+      allow read: if true;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','bio','lastPost'])
+        && str(request.resource.data.name, 1, 60)
+        && str(request.resource.data.get('bio', ''), 0, 300)
+        && (resource == null
+            || !('lastPost' in request.resource.data.diff(resource.data).affectedKeys())
+            || !('lastPost' in resource.data)
+            || (request.resource.data.lastPost == request.time
+                && request.time > resource.data.lastPost + duration.value(30, 's')));
+    }
+
+    match /fposts/{postId} {
+      function post() { return request.resource.data; }
+      function diffKeys() { return post().diff(resource.data).affectedKeys(); }
+      function reply(id) { return /databases/$(database)/documents/freplies/$(id); }
+      function like() { return /databases/$(database)/documents/fposts/$(postId)/likes/$(request.auth.uid); }
+      function content(d) {
+        return str(d.title, 8, 150) && str(d.body, 20, 10000)
+          && d.cat in ['general','web-development','cyber-security','programming','technology','projects','qa','community'];
+      }
+
+      allow read: if true;
+      allow create: if signedIn() && post().uid == request.auth.uid && content(post()) && cooled()
+        && str(post().name, 1, 60) && post().likes == 0 && post().replies == 0
+        && post().createdAt == request.time && post().activeAt == request.time
+        && post().keys().hasOnly(['uid','name','title','cat','body','createdAt','activeAt','likes','replies']);
+      allow update: if signedIn() && (
+        ((resource.data.uid == request.auth.uid || isAdmin())
+          && diffKeys().hasOnly(['title','body','cat','updatedAt']) && content(post()) && post().updatedAt == request.time)
+        || (diffKeys().hasOnly(['likes'])
+          && ((post().likes == resource.data.likes + 1 && !exists(like()) && existsAfter(like()))
+           || (post().likes == resource.data.likes - 1 && exists(like()) && !existsAfter(like()))))
+        || (diffKeys().hasOnly(['replies','activeAt','lastReply'])
+          && post().replies == resource.data.replies + 1 && post().activeAt == request.time
+          && !exists(reply(post().lastReply)) && existsAfter(reply(post().lastReply))
+          && getAfter(reply(post().lastReply)).data.postId == postId)
+        || (diffKeys().hasOnly(['replies','lastReply'])
+          && post().replies == resource.data.replies - 1
+          && exists(reply(post().lastReply)) && !existsAfter(reply(post().lastReply))
+          && get(reply(post().lastReply)).data.postId == postId)
+      );
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      match /likes/{uid} {
+        function n() { return getAfter(/databases/$(database)/documents/fposts/$(postId)).data.likes
+          - get(/databases/$(database)/documents/fposts/$(postId)).data.likes; }
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn() && request.auth.uid == uid && n() == 1;
+        allow delete: if signedIn() && request.auth.uid == uid && n() == -1;
+      }
+    }
+
+    match /freplies/{replyId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && cooled()
+        && str(request.resource.data.name, 1, 60) && str(request.resource.data.body, 2, 5000)
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/fposts/$(request.resource.data.postId))
+        && request.resource.data.keys().hasOnly(['postId','uid','name','body','createdAt'])
+        && getAfter(/databases/$(database)/documents/fposts/$(request.resource.data.postId)).data.lastReply == replyId;
+      allow update: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body','updatedAt'])
+        && str(request.resource.data.body, 2, 5000) && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin())
+        && (!existsAfter(/databases/$(database)/documents/fposts/$(resource.data.postId))
+            || getAfter(/databases/$(database)/documents/fposts/$(resource.data.postId)).data.replies
+               == get(/databases/$(database)/documents/fposts/$(resource.data.postId)).data.replies - 1);
+    }
+
+    match /freports/{reportId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && str(request.resource.data.reason, 1, 500);
+      allow read, delete: if isAdmin();
+    }
+
     // Deny everything else by default.
     match /{document=**} {
       allow read, write: if false;
