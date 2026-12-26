@@ -2,20 +2,27 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your Firebase configuration
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyC2Fx18R1RNKll9cP_M8k0Cy5G0k7Luj7U",
-  authDomain: "aashir-portfolio-analytics.firebaseapp.com",
-  projectId: "aashir-portfolio-analytics",
-  storageBucket: "aashir-portfolio-analytics.firebasestorage.app",
-  messagingSenderId: "214952690264",
-  appId: "1:214952690264:web:541808563ec18371de402d"
+  apiKey: "AIzaSyAvFKJ7ccCKZXy8302VZHtsO0iAXDb-v0s",
+  authDomain: "muhammad-aashir-abbas.firebaseapp.com",
+  projectId: "muhammad-aashir-abbas",
+  storageBucket: "muhammad-aashir-abbas.firebasestorage.app",
+  messagingSenderId: "336122495557",
+  appId: "1:336122495557:web:73cbcdabb777f2c323592c",
+  measurementId: "G-K6KP6STZ7E"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
+const analytics = getAnalytics(app);
 // Firebase Authentication
 const auth = getAuth(app);
 
@@ -23,7 +30,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // Admin Firebase Authentication UID
-const ADMIN_UID = "TfEGfeTEyJZn1wiU4gaDOwby8sr1";
+const ADMIN_UID = "TzoimkxtC3fIowX46JnuKkWHwa32";
 
 // Export everything required by analytics.js and admin.html
 export {
@@ -32,3 +39,9 @@ export {
   db,
   ADMIN_UID
 };
+
+
+
+
+
+
