@@ -1,8 +1,6 @@
 // SECURITY: bumped v10 -> v11 so returning visitors drop cached copies of app.js / admin.html that
 // predate the XSS fixes (this worker is cache-first, so unchanged cache names keep serving old code).
 // v12: Mini Vlogs page added + nav links updated in index.html / theme-red.js (cache-first worker => must bump so returning visitors see them).
-// v17: pages are network-first; redirected responses (Cloudflare 307 /x.html -> /x) are never
-// served as-is, because browsers reject them for navigations (ERR_FAILED).
 const CACHE = 'aashir-x-v17';
 const SHELL = [
   './',
@@ -77,27 +75,15 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   // SECURITY: never serve the admin dashboard cache-first - a fix to admin.html must reach the admin immediately.
   if (/^\/admin(\.html)?$/.test(url.pathname)) return;
-  const fromNetwork = () => fetch(event.request).then((res) => {
-    if (res.ok && !res.redirected) {
-      const copy = res.clone();
-      caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-    }
-    return res;
-  });
-  // Precached .html entries may be redirected responses: rebuild them before serving.
-  const clean = (res) => res && res.redirected
-    ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers })
-    : res;
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fromNetwork().catch(() => caches.match(event.request)
-        .then((c) => c || caches.match(url.pathname + '.html'))
-        .then((c) => c || caches.match('./'))
-        .then(clean))
-    );
-    return;
-  }
+  // Forum pages always come from the network so updates show immediately.
+  if (/^\/forums(\.html|\.js)?$/.test(url.pathname)) return;
   event.respondWith(
-    caches.match(event.request).then((c) => clean(c) || fromNetwork())
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).then((res) => {
+        const copy = res.clone();
+        if (res.ok) caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        return res;
+      }).catch(() => caches.match('./'));
+    })
   );
 });
