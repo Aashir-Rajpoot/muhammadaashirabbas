@@ -1,7 +1,8 @@
 // SECURITY: bumped v10 -> v11 so returning visitors drop cached copies of app.js / admin.html that
 // predate the XSS fixes (this worker is cache-first, so unchanged cache names keep serving old code).
 // v12: Mini Vlogs page added + nav links updated in index.html / theme-red.js (cache-first worker => must bump so returning visitors see them).
-const CACHE = 'aashir-x-v17';
+// v18: Firebase modules are never cached, so a fixed firebase-config.js reaches returning visitors.
+const CACHE = 'aashir-x-v18';
 const SHELL = [
   './',
   './aboutus',
@@ -75,6 +76,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   // SECURITY: never serve the admin dashboard cache-first - a fix to admin.html must reach the admin immediately.
   if (/^\/admin(\.html)?$/.test(url.pathname)) return;
+  if (/^\/(firebase-config|analytics)\.js$/.test(url.pathname)) return;
   // Forum pages always come from the network so updates show immediately.
   if (/^\/forums(\.html|\.js)?$/.test(url.pathname)) return;
   event.respondWith(
