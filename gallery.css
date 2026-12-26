@@ -6,7 +6,7 @@
 .gal-open img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--ease)}
 .gal-open:hover img{transform:scale(1.04)}
 .gal-open:hover,.gal-open:focus-visible{border-color:var(--red)}
-.gal-grid h3{font-size:15px;margin:12px 0 4px}
+.gal-grid h2,.gal-grid h3{font-size:15px;margin:12px 0 4px}
 .gal-grid p{font-size:13px;line-height:1.55;color:var(--text-3)}
 .gal-item[hidden],.gal-empty[hidden]{display:none}
 .gal-empty{text-align:center;color:var(--text-3)}
