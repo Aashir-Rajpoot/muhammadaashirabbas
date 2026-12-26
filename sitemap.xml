@@ -3,12 +3,52 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/</loc>
-        <lastmod>2026-09-20</lastmod>
+        <lastmod>2026-12-26</lastmod>
         <priority>1.0</priority>
         <image:image>
             <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/aashir-profile.jpeg</image:loc>
             <image:title>Muhammad Aashir Abbas (Aashir Rajpoot)</image:title>
             <image:caption>Portrait of Muhammad Aashir Abbas, also known as Aashir Rajpoot — Cyber Security student and web developer.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-01.jpg</image:loc>
+            <image:title>Muhammad Aashir Abbas, photo 1</image:title>
+            <image:caption>Photo 1 of 8 in the personal gallery of Muhammad Aashir Abbas, originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-02.jpg</image:loc>
+            <image:title>Aashir Rajpoot, photo 2</image:title>
+            <image:caption>Photo 2 of 8 in the personal gallery of Aashir Rajpoot, originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-03.jpg</image:loc>
+            <image:title>Muhammad Aashir Abbas (Aashir Rajpoot), photo 3</image:title>
+            <image:caption>Photo 3 of 8 in the personal gallery of Muhammad Aashir Abbas (Aashir Rajpoot), originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-04.jpg</image:loc>
+            <image:title>Aashir Rajpoot (Muhammad Aashir Abbas), photo 4</image:title>
+            <image:caption>Photo 4 of 8 in the personal gallery of Aashir Rajpoot (Muhammad Aashir Abbas), originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-05.jpg</image:loc>
+            <image:title>Muhammad Aashir Abbas, photo 5</image:title>
+            <image:caption>Photo 5 of 8 in the personal gallery of Muhammad Aashir Abbas, originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-06.jpg</image:loc>
+            <image:title>Aashir Rajpoot, photo 6</image:title>
+            <image:caption>Photo 6 of 8 in the personal gallery of Aashir Rajpoot, originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-07.jpg</image:loc>
+            <image:title>Muhammad Aashir Abbas (Aashir Rajpoot), photo 7</image:title>
+            <image:caption>Photo 7 of 8 in the personal gallery of Muhammad Aashir Abbas (Aashir Rajpoot), originally shared on Facebook.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://muhammadaashirabbas.aashirrajpoot757.workers.dev/gallery-08.jpg</image:loc>
+            <image:title>Aashir Rajpoot (Muhammad Aashir Abbas), photo 8</image:title>
+            <image:caption>Photo 8 of 8 in the personal gallery of Aashir Rajpoot (Muhammad Aashir Abbas), originally shared on Facebook.</image:caption>
         </image:image>
     </url>
     <url>
